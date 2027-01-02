@@ -4,6 +4,8 @@
 
 **Utkast 1 byggt 2027-01-02** (Sanna: *"Bygg ihop Städer 1 nu ur dagens förhandsvisningar, med rättad klippunkt för Stockholm (127), och lägg utkastet under Att granska"*): `stader-mix-utkast-1.mp4`, 38:04, under Att granska som `mix-stader`. Se [Utkast 1](#utkast-1-2027-01-02) nedan. Introts röda färg och titeln *Städer* är Claudes val och inte godkända.
 
+**Utkast 2 byggt 2027-01-02:** Sannas fem noter på utkast 1 är rättade i Stockholm (127) och Kapstaden (132), och mixen är byggd om. Se [Utkast 2](#utkast-2-2027-01-02).
+
 **Före ihopsättningen (29/12):** ta resorna med den nya, 4 dB lägre musiken (`MUSIK=-4` i `produktion/kritans-resa/nalle-flow/ljud/bygg-gard.py`), inte de äldre filmerna. Enligt sessionen "Kritans resa musik justering" är 127 klar 29/12 kl. 14:53, 124, 129, 130 och 132 står i renderkön, och 134 får det när dess egen session bygger klart. Kontrollera filernas tid och ljudnivå före bygget.
 
 **Sannas önskemål 29/12:** *"planera en mix av kritans resa städer"*, *"mellan resorna ska vi ha gissa ljudet och pussel och gissa teckningen, nya i alla videor"*, *"gissa ljduet kan vi återanvända intrument eller hemma"*.
@@ -102,6 +104,29 @@ De elva skarvarna är tittade på i bild (fyra bilder per skarv), liksom skarvar
 1. Sannas ja till utkastet, till de tio spelen (`stader-mix-spel`) och till introts färg och titel.
 2. Sannas ja till Stockholm, Paris, Kapstaden och Tokyo (London och Washington är klara). Mixen byggs då om ur de godkända filmerna, och klippunkterna mäts om.
 3. Sannas ja till miniatyren och YouTube-texten (förslag 2/1, se nedan).
+
+## Utkast 2 (2027-01-02)
+
+Samma ordning, spel och klipp som utkast 1. Bara Stockholm och Kapstaden är ombyggda, efter Sannas noter:
+
+| Not | I mixen | I resan | Rättat |
+|---|---|---|---|
+| *"make it look more like tunnelbana"*, *"tunnelbanan"* | 3:12 och 3:29 | 127, 3:04 och 3:21 | teckningen och bilden är en tunnelbanestation med valv, perrong och ett blått tåg. Samma station i återblicken |
+| *"name type of flower, be more specific"* | 22:38 | 132, 2:51 | Malin säger *"En protea!"*, och *"Protean."* i återblicken |
+| *"some glitches of bg"* | 24:11 | 132, 4:24 | husraden hoppade ett hus i sidled ungefär varannan sekund när kameran åkte. Husen står nu på fasta platser |
+| *"improve the integrated strand here"* | 24:13 | 132, 4:26 | stranden är en del av platsen: husraden tar slut, sanden går ner i havet, klipporna står i sanden och pingvinen badar i vattenbrynet, som i fikapausen |
+
+I utkast 2 ligger ändringarna här: teckningen 3:11, bilden 3:22, tåget 3:28–3:35, stationen i återblicken 4:45, *"En protea!"* 22:45, *"Protean."* 24:10, husen 23:56–24:17, stranden 24:10–24:15 och i vinkbilden 24:29.
+
+`stader-mix-utkast-2.mp4` är 38:04 (2284,27 s, 68 528 bilder), precis som utkast 1, så `kapitel.txt`, `skarvar.txt` och klippunkterna är oförändrade. Ljudet ligger på −14,4 LUFS med toppar på −1,3 dBFS.
+
+Kontroll 2/1:
+
+- Jämförd med utkast 1, två bilder i sekunden och ljudet per halvsekund: bilden skiljer bara 3:11–3:37, 4:44–5:01 och 23:56–24:32, ljudet bara vid de två protea-replikerna.
+- Husens hopp mätt i slutet av 132: förut tolv hopp på 21 s i den bortre raden, nu inga.
+- `qa-film.sh` på 127 och 132: inga anmärkningar utöver outrots svarta bilder. I mixen ligger de frysta ställena i spel 2, Paris och Tokyo, i delar som är samma som i utkast 1. Den sista delen av `qa-film.sh` (line boil och röst vid klipp) är körd på 127 och 132, men avbruten på hela mixen.
+- Skarvarna in i och ut ur Stockholm och Kapstaden är tittade på i bild och mätta i ljud, utan anmärkning.
+- **Ingen har lyssnat på ljudet.** De två nya replikerna är bara kontrollerade med whisper.
 
 ## Miniatyren och YouTube-texten (2027-01-02, förslag, inte godkända)
 

@@ -6,7 +6,7 @@
 30-en-flatad-kaka  [happy] En flätad kaka!
 31-sot-och-klibbig  [playful] Kakan är söt och klibbig.
 32-vad-blir-det-nu  [curious] Vad blir det nu?
-33-en-blomma  [happy] En blomma!
+33-en-protea  [happy] En protea!
 34-stor-som-en-tallrik  [amazed] Blomman är stor som en tallrik.
 35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
 36-en-strand  [happy] En strand!

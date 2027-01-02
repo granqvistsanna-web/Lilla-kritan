@@ -4,6 +4,15 @@
 
 Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-12-27: *"Skriv manusen för Washington, Brasilia och Kapstaden"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 21.
 
+## LÄGE 2027-01-02
+
+**Sannas tre anteckningar i städmixen rättade, ny förhandsvisning under Att granska:**
+- 22:38 (2:51) *"name type of flower, be more specific"*: Malin säger *"En protea!"* (33) när blomman fylls i och *"Protean."* (54) i återblicken. Bara de två replikerna är nyinspelade (Eleven v4). *"Blomman är stor som en tallrik."* (34) är kvar.
+- 24:11 (4:24) *"some glitches of bg"*: husraden räknade ut sin början efter kameran, så den bortre raden bytte plats ungefär varannan sekund. Nu är det två husrader med fast början och fast antal hus (`staden` i `slut_kapstaden.rs`).
+- 24:13 (4:26) *"improve the integrated strand here"*: den lilla strandbilden är borta. Stranden är en del av platsen (`viken`): husraden tar slut, sanden drar in över trottoarens ändar och går ner till havet, två klippgrupper står på sanden med skugga, och pingvinen badar i vattenbrynet, samma pingvin och klippor som i fikapausen. Taffelberget står på land på andra sidan vattnet. När bussen rullat förbi simmar pingvinen en bit åt vänster, så att den syns hel bredvid bussen.
+
+Klipporna klipps ur fikapausens strand av `klippor` i `stopp/klipp-kapstaden.py`. Tiderna och längden är som förut.
+
 ## LÄGE 2026-12-30
 
 **Sannas två anteckningar rättade, ny förhandsvisning under Att granska:**
@@ -47,7 +56,7 @@ Nya fikasaker, godkända av Sanna 28/12: den flätade kakan, koeksister (30, 31,
 - **Klippgrävlingen vänder sig inte om mot solen.** 2D-figurerna vänds aldrig runt. Den sträcker på sig med nosen upp och lägger sig platt.
 - **Bollen (stenen som är ett djur) är spegelvänd** jämfört med arket, så att den tittar åt samma håll som djuret den blir.
 - **Stenarna är svalare grå än Flow gjorde dem**, så att den bruna klippgrävlingen skiljer sig från dem. Sedan 30/12 är pälsen också varmare i filmen (`PALS` i `klipp-kapstaden.py`), dockans former är orörda.
-- **Blomman har inget namn.** Det är Sydafrikas stora rosa blomma (protean), men ordet säger inte ett barn något.
+- **Blomman heter protea** i det som sägs sedan 2/1 (Sanna i städmixen, 22:38: *"name type of flower, be more specific"*). Betoningen ligger på *te*: pro-TE-a. Rad 34 säger *blomman*, så att barnet vet vad en protea är.
 - **Slutet har ett enda berg.** Det glider in bakom återblickens saker, får sin gula kontur på ordet och är samma berg som bussen står vid på slutet. Ett eget berg i återblicken gav två berg i bild.
 - **Busken är borttagen i hej då-bilden.** Den stod som en rosa buske bakom pärlhönan.
 - **Segelbåten glider förbi bakom fyren** medan Malin frågar om ränderna, samma båt som i klippet utifrån. Utan den stod bilden still i 3,3 s.
@@ -208,7 +217,7 @@ Klippgrävlingen ligger på stenen, inte i den, och tassarna syns hela tiden. De
 | kakan fylls i, gyllenbrun och blank | 30 *En flätad kaka!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | sirapen rinner sakta över kakan och droppar ner på fatet. Nallen fnissar | när den första droppen faller: 31 *Kakan är söt och klibbig.* | `deg-kladd-2` när sirapen rinner, `droppar-1` när den droppar (lågt), `nalle-fniss-4` (−2,7) |
 | **lila rullgardin**, kritan ritar blomman: den stora blomman (protean) med spetsiga blad i en krans, en rund mitt, stjälk och blad, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| blomman fylls i, rosa | 33 *En blomma!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| blomman fylls i, rosa | 33 *En protea!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
 | blomman öppnar sig: nya spetsiga blad kommer fram mellan de gamla | 34 *Blomman är stor som en tallrik.* | `nalle-wow-2` (−8,6) |
 | **ljusblå rullgardin**, kritan ritar stranden: stora runda stenar på båda sidor, havet med vågor, och sanden, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | stranden fylls i | 36 *En strand!* | `pling`, `pop`, `nalle-aaa-3` (−7,7), vågor (lågt) |
@@ -240,9 +249,9 @@ Berget står still. Molnet rör sig framför bergväggen och aldrig genom den. H
 
 Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden. Berget kommer sist av stoppen och syns inte bakom de andra.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Pärlhönan.* · 50 *Fyren.* · 51 *Klippgrävlingen.* · 52 *Taffelberget.* · 53 *Kakan.* · 54 *Blomman.* · 55 *Och stranden.*
+48 *Oj, vad mycket vi har sett!* · 49 *Pärlhönan.* · 50 *Fyren.* · 51 *Klippgrävlingen.* · 52 *Taffelberget.* · 53 *Kakan.* · 54 *Protean.* · 55 *Och stranden.*
 
-Staden går längs hela vägen, ljusare i diset än djuren. Kakan ligger på disken i kiosken hos kafépersonen, och pingvinen badar vid den lilla stranden.
+Staden går längs vägen, ljusare i diset än djuren. Kakan ligger på disken i kiosken hos kafépersonen. Vid stranden tar husraden slut: sanden går ner till havet mellan två klippgrupper, och pingvinen badar i vattenbrynet.
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -274,7 +283,7 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 | 19, 20 | klippgrävlingen bor bland stenar på berget och vid kusten och solar sig. *Klippgrävling* och *klipphyrax* är båda svenska namn | svenska Wikipedia, Smithsonians zoo, Wikipedia |
 | 21 | dess närmaste nu levande släktingar är elefanter och sjökor | Smithsonians zoo |
 | 30, 31 | koeksister är en flätad, friterad kaka som doppas i kall sirap: söt och klibbig | Wikipedia om koeksister (läst 28/12) |
-| 34 | landets blomma (kungsprotean) växer runt Kapstaden och blir upp till 30 cm bred | Wikipedia |
+| 33, 34 | landets blomma (kungsprotean, en protea) växer runt Kapstaden och blir upp till 30 cm bred | Wikipedia |
 | 37 | pingviner lever sedan 1982 på Boulders Beach i Kapstaden, bland stora granitstenar | Wikipedia om Boulders Beach (läst 28/12; att de badar just där står inte på sidan, men pingviner simmar) |
 | 41–45 | berget heter Taffelberget på svenska, är platt upptill, och molnet över kanten kallas duken | svenska Wikipedia, Wikipedia |
 

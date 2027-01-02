@@ -1,6 +1,6 @@
 //! 132 Bussen till Kapstaden, slutet (STOPP=slut-kapstaden): återblicken, framme vid Taffelberget och hej då, utsidan. Samma kamera, buss och takt som slut_tokyo.rs.
 //! Berget med sin molnduk är ett enda, långt bort bakom vägen: där stannar bussen. Tiderna skrivs av TIDER=<mapp> till slut-kapstaden.json. Replikernas längder: kapstaden_rader.rs.
-use crate::{blink, bump, gulkrita, kapstaden::{berg, havet, husraden, kaka_vid, kiosken, molnbank, molnduk, pingvin, platt, sprattar, vila, Djur, BADAR, BG_FAS, KLIPPIS, PARLAN}, kapstaden_matt::*, kapstaden_rader::*, mjuk, paris::{defs, dis, skugga, slag, stall}, paris_matt::Bild, paris_vag::glimt, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, kapstaden::{berg, havet, husraden, kaka_vid, kiosken, molnbank, molnduk, pingvin, platt, sprattar, vila, Djur, BG_FAS, KLIPPIS, PARLAN}, kapstaden_matt::*, kapstaden_rader::*, mjuk, paris::{defs, dis, skugga, slag, stall}, paris_matt::Bild, paris_vag::glimt, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -44,12 +44,23 @@ const STEN_M: f64 = 0.075;
 const STAD_Z: f32 = -0.9;
 const STAD_M: f64 = 0.30;
 const KIOSK_M: f64 = 0.36;
+/// viken: husraden tar slut och stranden går ner till havet (Sanna 2/1: "improve the integrated strand here"). Öppningens mitt och halva bredd i husradens djup (m från kameran på ordet)
+const VIK: [f64; 2] = [0.235, 0.44];
+/// klippgrupperna på sanden, framför husradernas ändar: x från vikens mitt (m), z, höjden (m)
+const KLIPPOR: [(f64, f32, f64); 2] = [(-0.415, -0.66, 0.215), (0.40, -0.62, 0.185)];
+/// pingvinen badar i det grunda vattnet innanför bränningen: z, och skalan i m per px i arket
+const PING_Z: f32 = -1.62;
+const PING_M: f64 = 0.000175;
+/// så långt simmar den åt vänster medan bussen rullar förbi (m): då syns den hel bredvid bussen, inte bara huvudet, och ryms mellan bussen och fyren i hejdå-bilden
+const PING_SIM: f64 = 0.145;
+/// land på andra sidan vattnet: bergets fot, så många px ovanför vattenlinjen
+const BORTOM: f64 = 76.;
 /// berget: z och bredd (m). Det är ett enda berg, långt bort: det glider sakta in under återblicken, får sin kontur på ordet och är sedan där bussen stannar
 const BERG_BORTA: (f32, f64) = (-7.07, 5.43);
 /// dess mitt från bussen (m) i resan och i hejdå-bilden
 const BERG_X: [f64; 2] = [-0.16, 0.386];
 /// hejdå-bilden: x från bussen (m): pärlhönan, klippgrävlingens sten, fyren
-const VID: [f64; 3] = [0.36, 0.80, -0.56];
+const VID: [f64; 3] = [0.36, 0.80, -0.605];
 
 /// så mycket av himlen ligger ovanför bilden: vattenlinjen hamnar på y ≈ 686, minst 45 px bakom allt som står på sanden (testet räknar)
 const UPP: f64 = 250.;
@@ -86,14 +97,16 @@ impl SlutKapstaden {
     fn vy(&self, k: Vec3) -> (f64, f64) { let (d0, d) = (K0[2] + 14., k.z + 14.); ((d0 / d).max(1.) as f64, (self.ute.f * (k.y - K0[1]) / d) as f64) }
     /// vattenlinjen i bild
     fn stranden(&self, k: Vec3) -> f64 { let (s, dy) = self.vy(k); (STRAND / 923. * 1262. - UPP - 540.) * s + 540. + dy }
-    /// himlen, havet och sanden som i vägen in
-    fn bakgrund<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    /// himlen, havet och sanden som i vägen in. fram: bara vattnet och sanden nedanför landet på andra sidan, ritat framför bergets fot
+    fn bakgrund<'a>(&self, t: f64, k: Vec3, fram: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (s, dy) = self.vy(k); let b = 2160.; let bx = (kam_x(t) * 300. + BG_FAS * b / 1640.).rem_euclid(2. * b); let y = |v: f64| v / 923. * 1262. - UPP; let ned = 1262. - UPP;
         let plattor: Vec<Svgr<'a>> = ctx.get_image("kapstaden.jpg").map(|im| (0..3).map(|i| { let x0 = i as f64 * b - bx;
             let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
             fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y={-UPP} href={im.href()} width={b + 5.} height="1262" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
-        fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}><linearGradient id="kslut" gradientUnits="userSpaceOnUse" x1="0" y1={ned - 170.} x2="0" y2={ned - 20.}><stop offset="0" stop-color={SAND_N} stop-opacity="0" /><stop offset="1" stop-color={SAND_N} /></linearGradient>
-            {plattor}<rect x="-200" y={ned - 170.} width="2320" height="420" fill="url(#kslut)" />{havet(t, kam_x(t) * 300., y(HORISONT), y(STRAND), 1920.)}</g>)
+        let hav = havet(t, kam_x(t) * 300., y(HORISONT), y(STRAND), 1920.); let tr = format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy);
+        if fram { return fframes::svgr!(<g transform={tr}><clipPath id="kslut-vatten"><rect x="-200" y={y(STRAND) - BORTOM} width="2320" height={BORTOM + 90.} /></clipPath><g clip-path="url(#kslut-vatten)">{plattor}{hav}</g></g>); }
+        fframes::svgr!(<g transform={tr}><linearGradient id="kslut" gradientUnits="userSpaceOnUse" x1="0" y1={ned - 170.} x2="0" y2={ned - 20.}><stop offset="0" stop-color={SAND_N} stop-opacity="0" /><stop offset="1" stop-color={SAND_N} /></linearGradient>
+            {plattor}<rect x="-200" y={ned - 170.} width="2320" height="420" fill="url(#kslut)" />{hav}</g>)
     }
     #[allow(clippy::too_many_arguments)]
     fn sak<'a>(&self, t: f64, k: Vec3, b: Bild, x: f64, z: f32, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); stall(t, b, sx, sy, h * m, vand, 0., ctx) }
@@ -130,9 +143,23 @@ impl SlutKapstaden {
         let (kx, kw) = (x + 0.5 * (BERG_KANTB[0] + BERG_KANTB[1] - 1.) * w, (BERG_KANTB[1] - BERG_KANTB[0]) * w);
         fframes::svgr!(<g>{molnbank(t, 9., kx, y, kw, ctx)}{berg(x, y, w, true, ctx)}{molnduk(id, t, 9., kx, y, kw, ctx)}</g>)
     }
-    /// staden längs gatan, från första ordet till hejdå-bilden: husraden på två djup, ljusare i diset än djuren framför
+    /// staden längs gatan: två husrader med viken emellan, var och en med fast början och fast antal hus. Räknas antalet efter kameran byter den bortre raden plats, ett hopp varannan sekund (Sanna 2/1: "some glitches of bg")
     fn staden<'a>(&self, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let (x, y, m) = self.plats(k, 0., STAD_Z); let h = STAD_M * m; let w = h * STAD_LITEN.1; let i0 = ((-60. - x) / w).floor(); husraden(x + i0 * w, y, h, ((2100. - x) / w - i0).ceil() as usize, true, y + 0.16 * h, "url(#kstad)", ctx)
+        let (_, y, m) = self.plats(k, 0., STAD_Z); let h = STAD_M * m; let w = STAD_M * STAD_LITEN.1; let mitt = kam_x(ORD[6]) + VIK[0]; let (n0, n1) = (((mitt - VIK[1] + 1.2) / w).ceil(), ((buss_x(SLUT) + 2.2 - mitt - VIK[1]) / w).ceil());
+        let rad = |x: f64, n: f64| husraden(self.plats(k, x, STAD_Z).0, y, h, n as usize, true, y + 0.16 * h, "url(#kstad)", ctx);
+        let dyn_ = |x: f64, vand: bool| crate::kopenhamn::bild(DYN_LAG, self.plats(k, x, STAD_Z).0, y + 0.21 * h, 0.32 * h, vand, ctx);   // sanden drar in över trottoarens ändar, annars syns två raka hörn
+        fframes::svgr!(<g>{rad(mitt - VIK[1] - n0 * w, n0)}{rad(mitt + VIK[1], n1)}{dyn_(mitt - VIK[1], true)}{dyn_(mitt + VIK[1], false)}</g>)
+    }
+    /// viken: pingvinen i det grunda vattnet och de stora klipporna på sanden, med kritkonturen på ordet. Allt står på sin plats i världen i alla kameror
+    fn viken<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let mitt = kam_x(ORD[6]) + VIK[0]; let (px, _, pm) = self.plats(k, kam_x(ORD[6]) + (ORD_X[6] - 960.) * (K0[2] - PING_Z) as f64 / self.ute.f as f64 - PING_SIM * mjuk((t - ORD[6] - 1.3) / 3.4), PING_Z);
+        let py = self.stranden(k) - 15.; let q = PING_M * pm * (1. + 0.05 * bump(t, ORD[6] - 0.25, 0.45)); let u = t - ORD[6] + 4.;   // den är redan uppe när den kommer in i bild
+        let ping = || -> Svgr<'a> { if (-300. ..2220.).contains(&px) { fframes::svgr!(<g transform={format!("translate({px:.2} {py:.2}) scale({q:.5})")}>{pingvin(u, ctx)}</g>) } else { Svgr::empty() } };
+        let sten: Vec<(f64, f64, f64, Bild)> = KLIPPOR.iter().zip([KLIPPOR_V, KLIPPOR_H]).map(|(&(dx, z, h), b)| { let (x, y, m) = self.plats(k, mitt + dx, z); (x, y, h * m, b) }).filter(|&(x, _, h, _)| (-h..1920. + h).contains(&x)).collect();
+        let klippa = |&(x, y, h, b): &(f64, f64, f64, Bild)| crate::kopenhamn::bild(b, x, y, h, false, ctx);
+        let skuggor: Vec<Svgr<'a>> = sten.iter().map(|&(x, y, h, b)| fframes::svgr!(<g>{slag(x, y - 0.03 * h, [0.4, 0.13], crate::kopenhamn::bild(b, 0., 0., h, false, ctx))}{skugga(x, y - 0.03 * h, 0.46 * h * b.1, 1.)}</g>)).collect();
+        let [g, r] = gul(6, t, 1.); let c = [px, py - 20.]; let kontur = if g > 0. && t < T_TUT { let mut v = vec![ping()]; v.extend(sten.iter().map(klippa)); gulkrita::kontur("kapstaden-ord6", v, g, r, c, [c[0] - 620., c[1] - 260., 1240., 420.]) } else { Svgr::empty() };
+        fframes::svgr!(<g>{skuggor}{kontur}{ping()}{sten.iter().map(klippa).collect::<Vec<_>>()}</g>)
     }
     /// kiosken med kafépersonen, ställd så att kakan på disken hamnar på ordets plats
     fn kiosk<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[4] - kaka_vid(KIOSK_M).0, Z); kiosken("ka-kiosk2", t, ORD[4] - 1.4, sx, sy, KIOSK_M * m, false, ctx) }
@@ -140,12 +167,6 @@ impl SlutKapstaden {
     fn dynen<'a>(&self, k: Vec3, x: f64, z: f32, h: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); crate::kopenhamn::bild(DYN_LAG, sx, sy, h * m, false, ctx) }
     /// det blänker i lyktan när ordet sägs och när vi säger hej då
     fn lyktan<'a>(&self, k: Vec3, x: f64, z: f32, h: f64, u: f64) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); glimt(sx - 0.02 * h * m, sy - h * m * (1. - LYKTA_Y + 0.01), 0.1 * h * m, u) }
-    /// fikapausens strand med pingvinen i vattnet: den stänker när ordet sägs
-    fn stranden_liten<'a>(&self, t: f64, hp: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let ([x, y], s) = BADAR; let q = hp / STRANDEN_WH[1]; let (fil, bh) = STRANDEN_LITEN;
-        let bild = ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />));
-        fframes::svgr!(<g>{bild}<g transform={format!("translate({:.2} {:.2}) scale({:.5})", q * (x - STRANDEN_WH[0] / 2.), q * (y - STRANDEN_WH[1]), q * s)}>{pingvin(t - ORD[6] + 1.1, ctx)}</g></g>)
-    }
     /// återblickens djur och saker
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx);
@@ -155,20 +176,22 @@ impl SlutKapstaden {
             {self.dynen(k, self.x[1] + 0.2, Z - 0.05, 0.06, ctx)}{self.sak_ord(1, t, k, 0.5, FYREN_LITEN.1, 0.3, 0., |hp| bild(FYREN_LITEN, hp))}{self.lyktan(k, self.x[1], Z, 0.5, t - ORD[1] - 0.15)}{runt(GRASTUVA2, 1, -0.24, 0.06)}
             {self.klippis(t, k, self.x[2], Z, true, ctx)}
             {self.kiosk(t, k, ctx)}{self.sak_ord(4, t, k, kaka_vid(KIOSK_M).2, KAKAN_LITEN.1, 0., kaka_vid(KIOSK_M).1, |hp| bild(KAKAN_LITEN, hp))}
-            {self.sak(t, k, GRASTUVA2, self.x[5] + 0.24, Z - 0.03, 0.06, false, ctx)}{self.sak_ord(5, t, k, 0.2, PROTEA_LITEN.1, 0., 0.03, |hp| bild(PROTEA_LITEN, hp))}{self.sak(t, k, BUSKE_GRON, self.x[5], Z + 0.01, 0.07, false, ctx)}
-            {self.sak_ord(6, t, k, 0.23, STRANDEN_LITEN.1, 0., 0., |hp| self.stranden_liten(t, hp, ctx))}</g>)
+            {self.sak(t, k, GRASTUVA2, self.x[5] + 0.24, Z - 0.03, 0.06, false, ctx)}{self.sak_ord(5, t, k, 0.2, PROTEA_LITEN.1, 0., 0.03, |hp| bild(PROTEA_LITEN, hp))}{self.sak(t, k, BUSKE_GRON, self.x[5], Z + 0.01, 0.07, false, ctx)}</g>)
     }
+    /// landet vid bergets fot: låga dyner från strand till strand
+    fn kusten<'a>(&self, x: f64, y: f64, w: f64, h: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let d = |dx: f64, k: f64, v: bool| crate::kopenhamn::bild(DYN_LAG, x + dx * w, y + 0.3 * k * h, k * h, v, ctx); fframes::svgr!(<g>{d(-0.36, 0.62, false)}{d(0.36, 0.62, true)}{d(0.02, 0.62, false)}</g>) }
     /// framme: berget med duken på stranden, och i hejdå-bilden djuren och fyren
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT); let (z, b) = BERG_BORTA; let (sx, _, m) = self.plats(k, xb + BERG_X[(K_HEL..K_NALLE).contains(&t) as usize], z); let w = b * m;
         let berget = if sx - w / 2. > 1960. { Svgr::empty() } else { let h = w / BERG_LITEN.1; let fot = self.stranden(k) + 0.012 * w; let dh = 0.62 * w / DYN_LAG.1; let y = fot - (1. - BERG_KANT) * h;
             let s = 1. + 0.03 * bump(t, ORD[3] - 0.25, 0.45); let [g, r] = gul(3, t, 1.);
             let kontur = if g > 0. && t < T_TUT { gulkrita::kontur("kapstaden-ord3", vec![self.berget("sduk-g", t, sx, y, w, ctx)], g, r, [sx, fot - h / 2.], [sx - w / 2. - 40., fot - 1.25 * h - 40., w + 80., 1.25 * h + 80.]) } else { Svgr::empty() };
-            // foten står på sanden innanför vattenlinjen, bakom en låg dyn: inget får se ut att flyta på vattnet (Sanna 27/12, 127)
-            fframes::svgr!(<g><g transform={format!("translate({sx:.1} {fot:.1}) scale({s:.4}) translate({:.1} {:.1})", -sx, -fot)}>{kontur}{self.berget("fduk", t, sx, y, w, ctx)}</g>{crate::kopenhamn::bild(DYN_LAG, sx - 0.29 * w, fot + 0.16 * dh, dh, false, ctx)}{crate::kopenhamn::bild(DYN_LAG, sx + 0.29 * w, fot + 0.2 * dh, dh, true, ctx)}</g>) };
-        let staden = self.staden(k, ctx); if !(K_HEL..K_NALLE).contains(&t) { return fframes::svgr!(<g>{berget}{staden}</g>); }
+            // berget står på land på andra sidan vattnet, bakom en låg kustremsa: inget får se ut att flyta på vattnet (Sanna 27/12, 127). Vattnet framför syns i viken mellan husen
+            let land = self.stranden(k) - (BORTOM - 2.) * self.vy(k).0;
+            fframes::svgr!(<g><g transform={format!("translate({sx:.1} {fot:.1}) scale({s:.4}) translate({:.1} {:.1})", -sx, -fot)}>{kontur}{self.berget("fduk", t, sx, y, w, ctx)}</g>{self.kusten(sx, land, w, dh, ctx)}{self.bakgrund(t, k, true, ctx)}</g>) };
+        let staden = self.staden(k, ctx); if !(K_HEL..K_NALLE).contains(&t) { return fframes::svgr!(<g>{berget}{staden}{self.viken(t, k, ctx)}</g>); }
         let (hx, hy, hm) = self.plats(k, xb + VID[0], Z + 0.42);
-        fframes::svgr!(<g>{berget}{staden}{self.dynen(k, xb + VID[2] - 0.12, Z - 0.1, 0.055, ctx)}{self.sak(t, k, FYREN_LITEN, xb + VID[2], Z - 0.02, 0.5, false, ctx)}{self.lyktan(k, xb + VID[2], Z - 0.02, 0.5, t - T_NICK)}{self.klippis(t, k, xb + VID[1], Z + 0.1, false, ctx)}{self.djuret(0, t, hx, hy, hm, ctx)}</g>)
+        fframes::svgr!(<g>{berget}{staden}{self.viken(t, k, ctx)}{self.dynen(k, xb + VID[2] - 0.12, Z - 0.1, 0.055, ctx)}{self.sak(t, k, FYREN_LITEN, xb + VID[2], Z - 0.02, 0.5, false, ctx)}{self.lyktan(k, xb + VID[2], Z - 0.02, 0.5, t - T_NICK)}{self.klippis(t, k, xb + VID[1], Z + 0.1, false, ctx)}{self.djuret(0, t, hx, hy, hm, ctx)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-kapstaden.py) och ljudet
@@ -217,7 +240,7 @@ impl Video for SlutKapstaden {
                 </filter>
             </defs>
             <rect width="1920" height="1080" fill="#F6EFE4" />
-            {self.bakgrund(t, k, ctx)}
+            {self.bakgrund(t, k, false, ctx)}
             <g filter="url(#boil-slut)">{self.framme(t, k, ctx)}{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}</g>
             {buss}
             {iris}

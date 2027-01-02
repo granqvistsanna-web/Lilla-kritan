@@ -34,6 +34,7 @@ Allt som hör till Stockholm är nytt. Bilderna är gjorda i Flow, 0 krediter, t
 | 27 | Kod | kiosken med högre lucka, i grönt och faluröd, och bullen på fat | [`lager/rita.py`](lager/rita.py) | ☑ |
 | 28 | Lager | kafémannen (130) och kafékvinnan (126) bakom kioskernas diskar | finns i andra resor, inget nytt | ☑ |
 | 21 | Miniatyr | bävern stor med en gren | ny, görs när Sanna har sett filmen | ☐ |
+| 29 | Fikapausen | **tunnelbanestationen** med valvet, perrongen och ett blått tåg med två vagnar, även i återblicken (Sanna 2027-01-02: *"make it look more like tunnelbana"*) | `kritans-resa-stockholm-tunnelbana` 1–3 | ☑ station v1, tåg v2, tom station v1. Läggs ihop till `lager/tunnelbana.png` (och `tb-station`, `tb-fram`, `tb-tag`) av `tunnelbana` i `lager/klipp.py`. Ersätter `lager/tag.png` och tunneln i kullen |
 
 Klippningen: `python3 lager/klipp.py`, `python3 lager/rita.py`, `python3 dockor/bygg.py`, `python3 intro/bygg.py`, sedan `python3 produktion/kritans-resa/stopp/klipp-stockholm.py` till filmens media.
 
@@ -181,4 +182,28 @@ Use the reference only for the drawing technique: soft wax crayon and oil pastel
 
 ```prompt
 Use the reference for the drawing technique, the colours and the style: soft wax crayon and oil pastel shapes, flat colours with two or three close tones per shape, subtle paper grain, plain light pink background. Draw one single very large underground train car for a toddler picture book, completely inside the picture, seen exactly straight from the side, facing right, a little more detailed than the reference and taller, about twice as long as it is high. Bright blue body with one broad cream white stripe below the windows, a rounded sloping front at the right end with one big slanted driver window and two round warm yellow headlights, straight flat rear end at the left. Four big rounded windows with warm yellow light and thin light frames, two pairs of light blue sliding doors, each door with its own tall window and a thin gap in the middle. A slightly raised darker blue roof with two low rounded boxes on top. A dark grey undercarriage with four large clearly round wheels with light grey hubs in two pairs, and a small coupling at the front. Large clear simple shapes. No logo, no letters, no numbers, no text, no people, no faces, no rails, no ground, no shadow.
+```
+
+### Tunnelbanestationen, förlagan med tåget (`original/16-tunnelbana-forlaga.jpeg`: den som valdes, valvets insida mäts i den)
+
+`kritans-resa-stockholm-tunnelbana/scene-01` (Nano Banana 2.1)
+
+```prompt
+Use the reference only for the drawing technique and the blue train: soft wax crayon and oil pastel shapes, flat colours with two or three close tones per shape, soft light from the upper left, subtle paper grain, plain light lilac background. Draw one single very large picture-book object for toddlers, completely inside the picture, seen exactly straight from the side: an underground metro station as one wide arch shape, like a cave cut out with scissors, wider than it is tall (about 3 to 2), with a smooth rounded top and a completely flat bottom. The thick outer edge of the arch is warm grey-brown rock. Inside the arch is the vaulted ceiling of raw bedrock painted soft warm terracotta and apricot, with a few large soft uneven rock facets and four simple round warm lamps hanging in a row from the ceiling. On the track stands a long clear blue metro train seen exactly from the side, filling the whole width inside the arch from edge to edge and continuing into the rock at both sides, with one long straight row of big warm yellow lit windows and three pairs of light blue sliding doors, a flat straight roof and one cream stripe. In front of the train, along the whole flat bottom, runs a light grey station platform with a straight edge and one yellow safety line, and one simple wooden bench stands on the platform at the left. The train wheels are hidden behind the platform. Large simple clear shapes, few details. No people, no animals, no signs, no letters, no numbers, no logos, no text.
+```
+
+### Tunnelbanetåget med två vagnar (`original/17-tunnelbana-tag.jpeg`)
+
+`kritans-resa-stockholm-tunnelbana/scene-02` (Nano Banana 2.1)
+
+```prompt
+Use the reference only for the drawing technique and the colours of the train: soft wax crayon and oil pastel shapes, flat colours with two or three close tones per shape, soft light from the upper left, subtle paper grain, plain light lilac background. Draw one single very long object for a toddler picture book, completely inside the picture, seen exactly straight from the side, facing right: one modern underground metro train made of two connected cars, about six times as long as it is tall. Clear blue metal body with a flat straight roof, one long straight even row of big rounded warm yellow lit windows, and on each car two pairs of light blue sliding doors that go all the way down, one cream stripe below the windows. Both far ends of the train are almost vertical and gently rounded, each end with one front window and one round yellow headlight. A dark narrow flexible joint between the two cars. Small dark wheels close together under the floor. No buffers, no pantograph, no wires, no rails, no platform, no ground, no shadow, no people, no signs, no letters, no numbers, no logos, no text, no other objects.
+```
+
+### Stationen utan tåg (`original/16-tunnelbana-station.jpeg`), redigerad ur förlagan
+
+`kritans-resa-stockholm-tunnelbana/scene-03` (Nano Banana 2.1)
+
+```prompt
+Edit Image 1. Keep everything exactly the same: the grey-brown rock arch, the terracotta and apricot rock wall, the four hanging round lamps, the grey platform with the yellow line, the wooden bench, the plain lilac background, the same framing, the same positions and sizes. The ONLY change: REMOVE the blue train completely. Where the train was, the same terracotta and apricot rock wall simply continues straight down to the back edge of the platform, a little darker and calmer towards the bottom, with the two dark round tunnel openings at the far left and far right continuing down to the platform. No train, no rails in front, no people, no signs, no text.
 ```
