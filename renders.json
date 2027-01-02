@@ -1,14 +1,6 @@
 {
- "at": 1798901606,
+ "at": 1798901648,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798897973,
-   "start": 1798897973,
-   "slut": 1798899190,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798901260,
-   "start": 1798901275
+   "start": 1798901275,
+   "slut": 1798901647,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
