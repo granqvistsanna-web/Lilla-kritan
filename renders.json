@@ -1,14 +1,6 @@
 {
- "at": 1798874251,
+ "at": 1798874274,
  "jobb": [
-  {
-   "text": "tabort.py",
-   "vad": "render",
-   "koad": 1798873420,
-   "start": 1798873437,
-   "slut": 1798873557,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-en-snabb.mp4",
    "vad": "förhandsvideo",
    "koad": 1798874248,
-   "start": 1798874249
+   "start": 1798874249,
+   "slut": 1798874274,
+   "kod": 0
   }
  ]
 }
