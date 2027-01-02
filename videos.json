@@ -25816,10 +25816,10 @@
   "approved": 1798631932196
  },
  "ABC-d4": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-d4-1229-1539.mp4",
-  "duration": 271.4,
-  "rendered": "2026-12-29 15:40 (Bakgrundsmusiken halverad (-6 dB), i övrigt samma film som förut.)",
-  "file": "produktion/youtube/alfabet/abc-vaska/d/film/abc-vaska-d-rost-snabb.mp4",
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/ABC-d4-0102-1018.mp4",
+  "duration": 272.0,
+  "rendered": "2027-01-02 10:18 (Bakgrundsmusiken halverad (-6 dB) 29/12. Nytt 2/1: hela filmen är omrenderad med nya greppet (klöven ligger på saken, armen går inte genom den). Skillnaden är liten här. Titta vid 1:36–1:52 (vindsnurran, klöven längst ner på pinnen) och 2:20–2:27 (diademet). Hejdå-bilden på slutet är 0,6 sekunder längre, i övrigt är ljudet som förut.)",
+  "file": "produktion/youtube/alfabet/abc-vaska/d/film/abc-vaska-d-rost-snabb-2.mp4",
   "status": "granska",
   "name": "ABC väska D"
  },
