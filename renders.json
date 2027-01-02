@@ -1,14 +1,6 @@
 {
- "at": 1798878928,
+ "at": 1798878946,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
-   "vad": "render",
-   "koad": 1798878230,
-   "start": 1798878260,
-   "slut": 1798878348,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/film",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta",
    "vad": "render",
    "koad": 1798878882,
-   "start": 1798878927
+   "start": 1798878927,
+   "slut": 1798878946,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/b/film/abc-vaska-b-rost-snabb-4.mp4",
