@@ -1,5 +1,5 @@
 {
- "at": 1798872600,
+ "at": 1798872602,
  "jobb": [
   {
    "text": "koll.py",
@@ -120,6 +120,12 @@
    "start": 1798872581,
    "slut": 1798872600,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
+   "vad": "förhandsvideo",
+   "koad": 1798872600,
+   "start": 1798872600
   }
  ]
 }
