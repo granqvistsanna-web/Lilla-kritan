@@ -1,5 +1,5 @@
 {
- "at": 1798877242,
+ "at": 1798877283,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798875308,
    "start": 1798875429,
    "slut": 1798876586,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "render",
-   "koad": 1798875371,
-   "start": 1798875476,
-   "slut": 1798875499,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "produktion/youtube/mix/stader-mix/kallor/aldre/spelen-forhandsvisning-fore-skuggan.mp4",
    "vad": "render",
    "koad": 1798876283,
-   "start": 1798876704
+   "start": 1798876704,
+   "slut": 1798877283,
+   "kod": 0
   },
   {
    "text": "r-c.sh",
