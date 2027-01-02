@@ -1,5 +1,5 @@
 {
- "at": 1798879143,
+ "at": 1798879157,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb-3.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798878252,
    "start": 1798878373,
    "slut": 1798878666,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film",
-   "vad": "render",
-   "koad": 1798878301,
-   "start": 1798878391,
-   "slut": 1798878415,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta/film/karta-australien.mp4",
    "vad": "render",
    "koad": 1798878946,
-   "start": 1798879142
+   "start": 1798879142,
+   "slut": 1798879157,
+   "kod": 0
   },
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
