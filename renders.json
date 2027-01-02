@@ -1,5 +1,5 @@
 {
- "at": 1798876931,
+ "at": 1798877083,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -157,6 +157,11 @@
    "text": "satt.sh",
    "vad": "render",
    "koad": 1798876931
+  },
+  {
+   "text": "produktion/da2/dinon-och-flygdinon",
+   "vad": "kort bit",
+   "koad": 1798877083
   }
  ]
 }
