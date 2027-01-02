@@ -9,7 +9,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - **0:12 *"remove bush looks like it floats in air"*:** busken vid gatan är borttagen (`vagen(Tukan)` i `stopp/src/brasilia.rs`). Den ritades framför mangoträdet men hade foten högre upp än trädet, så den svävade. Samma buske skymtade vid 0:26 i fönstrets vänsterkant och är borta där också.
 - Övriga buskar, palmer, träd och vassen är genomgångna: de står på marken med kontaktskugga och är orörda.
 
-Bara delen `vagen-in-brasilia` är omrenderad. Ljudet, replikerna och längden är som förut.
+Bara delen `vagen-in-brasilia` är omrenderad. Ljudet, replikerna och längden är som förut. **Förhandsvisningen (5.10, halv storlek) ligger under Att granska sedan 2/1 kl. 16.11.**
 
 ## LÄGE 2026-12-29, eftermiddagen: Sannas två noter
 
