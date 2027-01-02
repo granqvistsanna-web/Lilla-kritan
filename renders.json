@@ -1,5 +1,5 @@
 {
- "at": 1798880549,
+ "at": 1798880615,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798879330,
    "start": 1798879390,
    "slut": 1798879642,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/prov-kuba.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798879388,
-   "start": 1798879418,
-   "slut": 1798879425,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/",
    "vad": "render",
    "koad": 1798880547,
-   "start": 1798880548
+   "start": 1798880548,
+   "slut": 1798880614,
+   "kod": 0
   }
  ]
 }
