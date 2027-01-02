@@ -1,5 +1,5 @@
 {
- "at": 1798877331,
+ "at": 1798877341,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "kort bit",
-   "koad": 1798877083
+   "koad": 1798877083,
+   "start": 1798877340
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/brasilia-fika-brasilia-snabb.mp4",
