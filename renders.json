@@ -1,5 +1,5 @@
 {
- "at": 1798879391,
+ "at": 1798879409,
  "jobb": [
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798878588,
    "start": 1798878648,
    "slut": 1798878964,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta",
-   "vad": "render",
-   "koad": 1798878726,
-   "start": 1798878877,
-   "slut": 1798878882,
    "kod": 0
   },
   {
@@ -53,7 +45,9 @@
    "text": "produktion/youtube/pussel/pussel-",
    "vad": "render",
    "koad": 1798878921,
-   "start": 1798878967
+   "start": 1798878967,
+   "slut": 1798879409,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/karta-australien.mp4",
