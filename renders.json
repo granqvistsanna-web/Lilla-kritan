@@ -1,5 +1,5 @@
 {
- "at": 1798876654,
+ "at": 1798876675,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798875091,
    "start": 1798875091,
    "slut": 1798875295,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta",
-   "vad": "render",
-   "koad": 1798875112,
-   "start": 1798875113,
-   "slut": 1798875135,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
    "koad": 1798875735,
-   "start": 1798876653
+   "start": 1798876653,
+   "slut": 1798876675,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film",
