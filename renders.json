@@ -1,14 +1,6 @@
 {
- "at": 1798878589,
+ "at": 1798878635,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/",
-   "vad": "render",
-   "koad": 1798877229,
-   "start": 1798877576,
-   "slut": 1798877693,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "foga.sh",
    "vad": "render",
    "koad": 1798878376,
-   "start": 1798878586
+   "start": 1798878586,
+   "slut": 1798878635,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-polen.mp4",
