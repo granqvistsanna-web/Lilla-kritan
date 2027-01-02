@@ -1,5 +1,5 @@
 {
- "at": 1798878254,
+ "at": 1798878261,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
    "vad": "render",
-   "koad": 1798878230
+   "koad": 1798878230,
+   "start": 1798878260
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film",
