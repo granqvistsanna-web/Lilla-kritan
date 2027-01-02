@@ -1,5 +1,5 @@
 {
- "at": 1798876922,
+ "at": 1798876931,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -152,6 +152,11 @@
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg10.mp4",
    "vad": "förhandsvideo",
    "koad": 1798876921
+  },
+  {
+   "text": "satt.sh",
+   "vad": "render",
+   "koad": 1798876931
   }
  ]
 }
