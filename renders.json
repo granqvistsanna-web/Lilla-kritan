@@ -1,5 +1,5 @@
 {
- "at": 1798877285,
+ "at": 1798877304,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798875308,
    "start": 1798875429,
    "slut": 1798876586,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film",
-   "vad": "render",
-   "koad": 1798875422,
-   "start": 1798875512,
-   "slut": 1798875755,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg10.mp4",
    "vad": "förhandsvideo",
    "koad": 1798876921,
-   "start": 1798877285
+   "start": 1798877285,
+   "slut": 1798877303,
+   "kod": 0
   },
   {
    "text": "satt.sh",
