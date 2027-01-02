@@ -1,5 +1,5 @@
 {
- "at": 1798878635,
+ "at": 1798878642,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-polen.mp4",
    "vad": "förhandsvideo",
-   "koad": 1798878431
+   "koad": 1798878431,
+   "start": 1798878641
   },
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
