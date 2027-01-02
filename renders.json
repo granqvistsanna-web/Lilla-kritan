@@ -1,5 +1,5 @@
 {
- "at": 1798878574,
+ "at": 1798878587,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
@@ -130,7 +130,8 @@
   {
    "text": "foga.sh",
    "vad": "render",
-   "koad": 1798878376
+   "koad": 1798878376,
+   "start": 1798878586
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-polen.mp4",
