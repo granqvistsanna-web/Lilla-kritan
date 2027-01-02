@@ -22,7 +22,7 @@ async a(K){
   if(/uppladdningsgräns|24 timmar/.test(D().innerText))throw new Error('DAILY LIMIT');return K+' started'},
 // b: text, miniatyr, barn, taggar, spellistor (P), språk; slutar med datumfältet markerat
 async b(P=lk.j.pl||[]){
-  const d=D(),j=lk.j,K=lk.cur,short=!j.thumbsize;await till(()=>n(d.querySelector('#textbox').innerText)===K.replace('-',' '),8000,'autotitle');await W(800);
+  const d=D(),j=lk.j,K=lk.cur,short=!j.thumbsize;await till(()=>n(d.querySelector('#textbox').innerText)===K.replace(/-/g,' '),8000,'autotitle');await W(800);
   const [t,s]=d.querySelectorAll('#textbox');
   for(const [e,v] of [[t,j.title],[s,j.desc]]){e.focus();document.execCommand('selectAll');document.execCommand('insertText',false,v);await W(500)}
   if(!short){const p=await new Blob([await fetch(B+K+'.png',{cache:'no-store'}).then(r=>r.arrayBuffer())]);if(p.size!==j.thumbsize)throw new Error('thumb');

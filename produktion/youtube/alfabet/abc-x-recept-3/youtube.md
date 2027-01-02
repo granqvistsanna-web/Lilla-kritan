@@ -1,6 +1,6 @@
 # YouTube – Kritans ABC X
 
-Skriven av Claude 2027-01-02. Filmen godkänd av Sanna på feedbacksidan (status klar). **Titeln och texten är inte sedda av Sanna än.** Inte uppladdad. Kanal: **lilla kritan**. Fil: `abc-x-recept-3.mp4` (4:34, 1920×1080). Miniatyr: `thumbnail/flow/miniatyr-strimma.png` (färgstrimman, "5 min"; förslag från 30/12, **inte godkänd av Sanna än**). Ställ in **Ja, det är gjort för barn**.
+Skriven av Claude 2027-01-02. Filmen godkänd av Sanna på feedbacksidan (status klar). **Titeln och texten är inte sedda av Sanna än.** Uppladdad 2027-01-02 och schemalagd 2027-01-27 kl. 12:00 (Claudes förslag på dag): https://youtu.be/zf8nSwi5cO4. Kanal: **lilla kritan**. Fil: `abc-x-recept-3.mp4` (4:34, 1920×1080). Miniatyr: `thumbnail/flow/miniatyr-strimma.png` (färgstrimman, "5 min"; förslag från 30/12, **inte godkänd av Sanna än**, uppladdad som den är och kan bytas i Studio). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är räknade ur scenens repliktider (`LJUD` i `index.html`, uppläst ur sidan i en webbläsare utan rendering) och kontrollerade mot ljudet i `abc-x-recept-3.mp4` 2027-01-02: alla 74 repliker söktes i filmens ljud (korrelation) och ligger 0,01 s från scenens tid. Inget intro före scenen; prenumerera-kortet ligger sist. **Ljudet ombyggt 2027-01-02 med lägre bakgrundsmusik** (0,52 → 0,35, som S, Å och Ö; `satt-ihop.sh --bara-ljud`): bilden och längden är orörda, så kapitlen gäller. Sanna har inte lyssnat på den nya mixen än. Tiderna är avrundade nedåt, alla kapitel minst 10 s.
 
