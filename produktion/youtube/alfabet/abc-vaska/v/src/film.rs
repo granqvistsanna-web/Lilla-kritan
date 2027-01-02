@@ -141,11 +141,14 @@ fn arm(fp: Fp, i: usize, h: f64, k: f64) -> Fp { bas(fp, move |f, p| R.satt(f, p
 fn vante<'a>(ctx: &FFramesContext<'a, '_>, i: usize, [x, y]: [f64; 2], b: f64, v: f64) -> Svgr<'a> { bild(ctx, ["vante-1.png", "vante-2.png"][i], [333., 508.], x, y, b, v, [1., 1.], 1.) }
 
 // ---- i älgens rigg ----
-/// västen på älgen. oppen: när knappen har flugit glider framstyckena isär. knapp: skakar när den är på väg att lossna, None när den är borta
-fn vasten<'a>(ctx: &FFramesContext<'a, '_>, oppen: f64, knapp: Option<f64>) -> Svgr<'a> {
-    let halva = |id: &'static str, x0: f64, kant: f64| ctx.get_image("vast-pa.png").map(|im| svgr!(<g transform={format!("translate({kant} 0) scale({:.4} 1) translate({} 0)", 1. - 0.34 * oppen, -kant)}>
-        <clipPath id={id}><rect x={x0} y="400" width="300" height="600" /></clipPath><g clip-path={format!("url(#{id})")}><image href={im.href()} x="210" y="498" width="600" height="256" /></g></g>));
-    svgr!(<g>{halva("vast-v", 208.5, 246.)}{halva("vast-h", 508.5, 771.)}{knapp.map(|k| bild(ctx, "knapp.png", [160., 160.], 508.5 + 5. * k * sv(k * 3., 4.), 664., 104. + 10. * k, 0., [1., 1.], 1.))}</g>)
+/// västen på älgen, ur Flow-bilden av älgen med västen på: rutan i riggens mått (klader/reflexvast/cut/vast-pa.json)
+const PA: [f64; 4] = [233., 330.5, 547.5, 455.5];
+/// drag: hur framstyckena är sträckta från kroppens kant, 1 som i bilden (öppen), KNAPPT när de möts mitt på magen. knapp: skakar när den är på väg att lossna, None när den är borta
+const KNAPPT: f64 = 1.155;
+fn vasten<'a>(ctx: &FFramesContext<'a, '_>, drag: f64, knapp: Option<f64>) -> Svgr<'a> {
+    let halva = |id: &'static str, x0: f64, kant: f64| ctx.get_image("vast-pa.png").map(|im| svgr!(<g transform={format!("translate({kant} 0) scale({drag:.4} 1) translate({} 0)", -kant)}>
+        <clipPath id={id}><rect x={x0} y="300" width="300" height="600" /></clipPath><g clip-path={format!("url(#{id})")}><image href={im.href()} x={PA[0]} y={PA[1]} width={PA[2]} height={PA[3]} /></g></g>));
+    svgr!(<g>{halva("vast-v", 209., 246.)}{halva("vast-h", 509., 771.)}{knapp.map(|k| bild(ctx, "knapp.png", [160., 160.], 508.5 + 5. * k * sv(k * 3., 4.), 664., 104. + 10. * k, 0., [1., 1.], 1.))}</g>)
 }
 
 // ---- den glipande väskan (f2) ----
@@ -305,7 +308,8 @@ impl Bokstav for V {
     fn film(&self) -> Film { FILM }
     fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-v", ROST) }
     fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
-    fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
+    fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> {
+        let mut a = self.skamt(m, t, id, s); if let (Some(Some((_, (f, _), _))), "2x") = (&mut a, id) { f.kind = 0.; } a }      // kinderna ligger under västens axlar
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> {
         match id { "3x" => Some([1100., 560., 1.1]), "4x" => Some([1130., 520., 1.35]), "5a" | "5x" => Some([1080., 480., 1.12]), "f2" => Some([900., 560., 1.12]), "g7" => Some([B0 + 1100., 540., 1.]), "h2" => Some([B0 + 1000., 520., 0.92]), _ => None }
     }
@@ -348,8 +352,11 @@ impl Bokstav for V {
     }
     fn plagget<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, plagg: Svgr<'a>) -> Svgr<'a> {
         let (sl, s) = m.slag_vid(t); let [x, y, b, h] = FILM.plagg;
-        let vast = (sl.id == "2x").then(|| vasten(ctx, e(s, PLOPP, PLOPP + 0.18), (s < PLOPP).then(|| e(s, 6.3, PLOPP))));
-        svgr!(<g>{vast}{ctx.get_image("boll.png").map(|im| svgr!(<g transform={format!("rotate({:.2} 509 156)", self.bollen(m, t))}><image href={im.href()} x={x} y={y} width={b} height={h} /></g>))}{plagg}</g>)
+        let vast = (sl.id == "2x").then(|| vasten(ctx, { let u = (s - PLOPP).max(0.); mix(KNAPPT, 0.95, e(s, PLOPP, PLOPP + 0.18)) - 0.05 * (-4. * u).exp() * sv(u, 2.2) * e(u, 0.1, 0.2) }, (s < PLOPP).then(|| e(s, 6.3, PLOPP))));
+        // västen sitter på kroppen: tillbaka genom ansiktets vridning (samma räkning som drag i ella.rs), så att den inte glider med när älgen skakar på huvudet
+        let still = m.algen(t).map_or(String::new(), |(_, (_, p), _)| { let b = &p.bas; let (r, a, sk) = (b.rikt, b.rikt.abs(), b.skak[0]);
+            format!("translate(512 430) scale({:.5} 1) translate(-512 -430) rotate({:.4} 512 430) translate({:.3} {:.3}) rotate({:.4} 512 430) translate({:.3} 0)", 1. / (1. - 0.08 * a), -5. * r, -36. * r, 10. * b.upp - 4. * a, -3. * sk, -24. * sk) });
+        svgr!(<g><g transform={still}>{vast}</g>{ctx.get_image("boll.png").map(|im| svgr!(<g transform={format!("rotate({:.2} 509 156)", self.bollen(m, t))}><image href={im.href()} x={x} y={y} width={b} height={h} /></g>))}{plagg}</g>)
     }
 
     fn hemma<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, id: &str, s: f64) -> Lager<'a> {

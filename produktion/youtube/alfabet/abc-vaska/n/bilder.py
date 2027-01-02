@@ -50,3 +50,4 @@ def efter():
     ny.paste(s.crop((0, 0, s.width, Y)), (0, 0)); ny.paste(s.crop((0, Y + BORT, s.width, s.height)), (0, Y)); spara(ny, "sangen.png")
     for n in ("kant", "spets", "tofs"): spara(Image.open(ROT / f"assets/karaktarer/algen-ella/klader/nattmossa/cut/{n}.png").convert("RGBA"), f"mossa-{n}.png")
 for src, namn, b in [("napp/cut/napp-fram.png", "napp-fram.png", 404), ("sangbord/cut/sangbord.png", "sangbord.png", 700), ("tacket/cut/tacket.png", "tacke.png", 1200), ("kudde/cut/kudde-v2.png", "kudde.png", 600), ("gardiner/cut/gardiner.png", "gardiner.png", 1314), ("manen/cut/manen.png", "mane.png", 400)]: krymp(R / src, namn, b)
+# täcket över den sovande älgen (media/tacke-over.png) görs av n/filt.py

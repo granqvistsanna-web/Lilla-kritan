@@ -36,16 +36,5 @@ def efter():
     t = Image.open(ROT / "assets/bakgrunder/lekplatsen-saker/appeltrad.png").convert("RGBA"); spara(t.crop(t.getbbox()), "trad.png")
     spara(korg_fram(Image.open(M / "korg.png").convert("RGBA")), "korg-fram.png")
     boll = Image.open(ROT / "assets/karaktarer/algen-ella/klader/bollmossa/cut/bollmossa-boll.png").convert("RGBA"); spara(boll, "boll.png")
-    # västen på älgen: varje rad följer kroppens kant, och nederkanten rundas (riggens ruta i dubbel upplösning, y 536–800)
-    kr = np.asarray(Image.open(M / "ella-body.png").convert("RGBA")); sk = kr.shape[0] / 1024; v = np.asarray(Image.open(R / "reflexvast/cut/reflexvast-utan-knapp.png").convert("RGBA")).astype(np.float32); H, W = v.shape[:2]
-    Y0, Y1, BOJ = 536, 770, 44; ut = np.zeros(((Y1 + BOJ - Y0) * 2, 1200, 4), np.float32); yy, xx = np.mgrid[:ut.shape[0], :1200]; rx, ry = 210 + xx / 2, Y0 + yy / 2
-    al = kr[..., 3] > 128; kv, kh = [], []
-    for r in ry[:, 0]:
-        p = np.nonzero(al[min(round(r * sk), al.shape[0] - 1)])[0]; kv.append(p.min() / sk); kh.append(p.max() / sk)
-    kv, kh = np.array(kv)[:, None], np.array(kh)[:, None]; u = (rx - kv + 7) / (kh - kv + 14); q = 2 * u - 1
-    vy = (ry - Y0 - BOJ * np.sqrt(np.clip(1 - q * q, 0, 1))) / (Y1 - Y0) ; topp = np.clip(vy, 0, 1)
-    from scipy.ndimage import map_coordinates
-    # axlarna: bilden är smalare upptill (ärmhålen), och det ska den vara på älgen också
-    pm = v.copy(); pm[..., :3] *= pm[..., 3:] / 255
-    for c in range(4): ut[..., c] = map_coordinates(pm[..., c], [vy * (H - 1), u * (W - 1)], order=1, cval=0)
-    ut[..., :3] /= np.maximum(ut[..., 3:], 1) / 255; spara(Image.fromarray(ut.clip(0, 255).round().astype(np.uint8)), "vast-pa.png")
+    # västen på älgen: urklippt ur Flow-bilden av älgen med västen på, i riggens ruta (klader/reflexvast/skript/klipp.py)
+    spara(Image.open(ROT / "assets/karaktarer/algen-ella/klader/reflexvast/cut/vast-pa.png").convert("RGBA"), "vast-pa.png")
