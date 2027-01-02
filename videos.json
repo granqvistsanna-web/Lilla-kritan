@@ -25140,18 +25140,22 @@
   "duration": 23.3,
   "rendered": "2026-12-28 02:58 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/shorts/de/01-asnan-ater-det-gamla-hoet-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 090-1 stående: Der Esel frisst das alte Heu! 🐴 (tyska)",
-  "approved": 1798424870961
+  "approved": 1798424870961,
+  "publish": "2027-02-27 12:00",
+  "youtube": "https://youtube.com/shorts/0jvt8HG0dz0"
  },
  "JP-short-090-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-090-1-pl-1228-0258.mp4",
   "duration": 24.5,
   "rendered": "2026-12-28 02:58 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/shorts/pl/01-asnan-ater-det-gamla-hoet-staende-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 090-1 stående: Osiołek zjada stare sianko! 🐴 (polska)",
-  "approved": 1798424870961
+  "approved": 1798424870961,
+  "publish": "2027-02-19 12:00",
+  "youtube": "https://youtube.com/shorts/GYKEiOGe030"
  },
  "JP-short-026-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-2-en-1226-1001.mp4",
@@ -26125,36 +26129,44 @@
   "duration": 40.3,
   "rendered": "2026-12-28 01:38 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/raven-blabar/de/raven-blabar-1-korgen-och-bla-tunga-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 059-1 stående: Haha! Eine blaue Zunge! 🫐🦊 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-26 12:00",
+  "youtube": "https://youtube.com/shorts/iPseaiezK6o"
  },
  "JP-short-059-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-059-2-de-1228-0138.mp4",
   "duration": 44.7,
   "rendered": "2026-12-28 01:38 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/raven-blabar/de/raven-blabar-2-var-finns-fler-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 059-2 stående: Wo gibt es noch mehr Beeren? 🫐🦊 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-06 12:00",
+  "youtube": "https://youtube.com/shorts/wH985AQ4464"
  },
  "JP-short-060-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-060-1-de-1228-0319.mp4",
   "duration": 29.8,
   "rendered": "2026-12-28 03:19 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-pottan/de/kaninen-pottan-1-du-kissade-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 060-1 stående: Juhu! Pipi im Töpfchen! 🚽🐰 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-16 12:00",
+  "youtube": "https://youtube.com/shorts/rblYiFNmFSs"
  },
  "JP-short-060-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-060-2-de-1228-0334.mp4",
   "duration": 32.6,
   "rendered": "2026-12-28 03:34 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-pottan/de/kaninen-pottan-2-var-ar-toarullen-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 060-2 stående: Wo ist das Klopapier? 🧻🐰 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-28 12:00",
+  "youtube": "https://youtube.com/shorts/ZxCyzVnlOp0"
  },
  "JP-short-046-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-046-1-de-1228-0139.mp4",
@@ -26187,144 +26199,176 @@
   "duration": 34.7,
   "rendered": "2026-12-28 01:40 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran/de/zebran-1-en-kudde-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 026-1 stående: Ein Kissen für das Zebra! 🦓🌙 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-20 12:00",
+  "youtube": "https://youtube.com/shorts/2-Bs4U01Sas"
  },
  "JP-short-026-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-2-de-1228-0140.mp4",
   "duration": 25.6,
   "rendered": "2026-12-28 01:40 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran/de/zebran-2-tittut-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 026-2 stående: Kuckuck! Wo ist das Zebra? 🦓 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-02 12:00",
+  "youtube": "https://youtube.com/shorts/1dSehp6argQ"
  },
  "JP-short-026-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-3-de-1228-0140.mp4",
   "duration": 26.0,
   "rendered": "2026-12-28 01:40 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran/de/zebran-3-god-natt-lampan-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 026-3 stående: Gute Nacht, Lampe! 🌙🦓 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-08 12:00",
+  "youtube": "https://youtube.com/shorts/2hHQLRqv8Qc"
  },
  "JP-short-026-4-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-4-de-1228-0140.mp4",
   "duration": 39.5,
   "rendered": "2026-12-28 01:40 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran/de/zebran-4-var-ar-nallen-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 026-4 stående: Wo ist der Teddy? 🧸🦓 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-13 12:00",
+  "youtube": "https://youtube.com/shorts/yny7pCcF2XA"
  },
  "JP-short-027-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-1-de-1228-0140.mp4",
   "duration": 34.8,
   "rendered": "2026-12-28 01:40 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/de/zebran-plockar-1-en-korg-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 027-1 stående: Ein Korb für die Spielsachen! 🧺🦓 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-22 12:00",
+  "youtube": "https://youtube.com/shorts/71Ah0RWLOVY"
  },
  "JP-short-027-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-2-de-1228-0334.mp4",
   "duration": 37.6,
   "rendered": "2026-12-28 03:35 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/de/zebran-plockar-2-en-radio-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 027-2 stående: Keine Lust zum Aufräumen? 📻🦓 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-03 12:00",
+  "youtube": "https://youtube.com/shorts/3ZlMxOY7aoE"
  },
  "JP-short-027-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-3-de-1228-0141.mp4",
   "duration": 31.5,
   "rendered": "2026-12-28 01:41 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/de/zebran-plockar-3-ett-tva-i-korgen-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 027-3 stående: Eins, zwei… rein in den Korb! 🧺🦆 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-09 12:00",
+  "youtube": "https://youtube.com/shorts/naD2_cpZlBs"
  },
  "JP-short-027-4-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-4-de-1228-0141.mp4",
   "duration": 37.4,
   "rendered": "2026-12-28 01:41 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/de/zebran-plockar-4-var-ar-bollen-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 027-4 stående: Wo ist der Ball? ⚽🦓 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-14 12:00",
+  "youtube": "https://youtube.com/shorts/xJulJaKMgX4"
  },
  "JP-short-028-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-028-1-de-1228-0141.mp4",
   "duration": 42.0,
   "rendered": "2026-12-28 01:41 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-sanden/de/sanden-1-en-hink-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 028-1 stående: Ein Eimer für den Leoparden! 🪣🐆 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-24 12:00",
+  "youtube": "https://youtube.com/shorts/R0v5WavCarU"
  },
  "JP-short-028-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-028-2-de-1228-0141.mp4",
   "duration": 38.3,
   "rendered": "2026-12-28 01:41 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-sanden/de/sanden-2-hinkhatt-och-sandkakor-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 028-2 stående: Der Eimer ist ein Hut! 🪣🐆 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-04 12:00",
+  "youtube": "https://youtube.com/shorts/Eg6SdabpRKk"
  },
  "JP-short-028-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-028-3-de-1228-0141.mp4",
   "duration": 37.9,
   "rendered": "2026-12-28 01:41 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-sanden/de/sanden-3-var-ar-spaden-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 028-3 stående: Wo ist die Schaufel? 🏖️🐆 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-10 12:00",
+  "youtube": "https://youtube.com/shorts/woDgnn2-3Is"
  },
  "JP-short-028-4-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-028-4-de-1228-0142.mp4",
   "duration": 40.9,
   "rendered": "2026-12-28 01:42 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-sanden/de/sanden-4-plask-plask-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 028-4 stående: Platsch, platsch! Ein Schwimmring! 🛟🐆 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-15 12:00",
+  "youtube": "https://youtube.com/shorts/8AorJK6g6Zc"
  },
  "JP-short-029-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-029-1-de-1228-0142.mp4",
   "duration": 42.2,
   "rendered": "2026-12-28 01:42 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-applen/de/applen-1-en-korg-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 029-1 stående: Ein Korb für die Äpfel! 🧺🍎 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-25 12:00",
+  "youtube": "https://youtube.com/shorts/1ufYPEOdWoA"
  },
  "JP-short-029-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-029-2-de-1228-0142.mp4",
   "duration": 38.8,
   "rendered": "2026-12-28 01:42 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-applen/de/applen-2-vips-i-korgen-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 029-2 stående: Rein in den Korb… plopp! 🍎🐆 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-05 12:00",
+  "youtube": "https://youtube.com/shorts/crXh162V2o8"
  },
  "JP-short-029-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-029-3-de-1228-0142.mp4",
   "duration": 45.0,
   "rendered": "2026-12-28 01:42 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-applen/de/applen-3-var-ar-applet-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 029-3 stående: Wo ist der letzte Apfel? 🍎🐆 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-11 12:00",
+  "youtube": "https://youtube.com/shorts/O2hSIomMxqg"
  },
  "JP-short-029-4-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-029-4-de-1228-0142.mp4",
   "duration": 31.1,
   "rendered": "2026-12-28 01:42 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-applen/de/applen-4-tittut-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 029-4 stående: Kuckuck im Apfelbaum! 🌳🐆 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-16 12:00",
+  "youtube": "https://youtube.com/shorts/r3x1nXoneVc"
  },
  "JP-short-020-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-020-1-de-1228-0143.mp4",
@@ -26375,18 +26419,22 @@
   "duration": 25.8,
   "rendered": "2026-12-28 03:21 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/de/kaninen-frukost-1-en-banan-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 022-1 stående: Eine Banane für den Hasen! 🐰🍌 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-18 12:00",
+  "youtube": "https://youtube.com/shorts/CESYm6VbCc8"
  },
  "JP-short-022-4-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-4-de-1228-0143.mp4",
   "duration": 26.1,
   "rendered": "2026-12-28 01:43 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/de/kaninen-frukost-2-mjolkmustasch-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 022-4 stående: Oh, ein Milchbart! 🥛🐰 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-12 12:00",
+  "youtube": "https://youtube.com/shorts/GuhmK3urVs4"
  },
  "JP-short-023-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-023-1-de-1228-0144.mp4",
@@ -26415,18 +26463,22 @@
   "duration": 38.9,
   "rendered": "2026-12-28 01:44 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/de/kaninen-frukost-3-tittut-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 022-2 stående: Huch! Wo ist denn der Hase? 🐰🥪 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-01 12:00",
+  "youtube": "https://youtube.com/shorts/Gs3Ogf-lHwA"
  },
  "JP-short-022-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-3-de-1228-0144.mp4",
   "duration": 21.2,
   "rendered": "2026-12-28 01:44 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/de/kaninen-frukost-4-var-ar-glaset-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 022-3 stående: Wo ist das Glas Milch? 🥛🐰 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-03-07 12:00",
+  "youtube": "https://youtube.com/shorts/OQHDtyHl9r4"
  },
  "JP-short-023-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-023-2-de-1228-0144.mp4",
@@ -26521,243 +26573,297 @@
   "duration": 39.5,
   "rendered": "2026-12-28 02:34 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/raven-tander/pl/raven-tander-1-lagom-tandborste-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 055-1 stående: Jaka wielka szczoteczka! 🪥🦊 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-02-09 12:00",
+  "youtube": "https://youtube.com/shorts/IDN-yRA0SNU"
  },
  "JP-short-055-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-055-2-pl-1228-0234.mp4",
   "duration": 26.4,
   "rendered": "2026-12-28 02:34 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/raven-tander/pl/raven-tander-2-borsta-ett-tva-tre-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 055-2 stående: Szoru, szoru… raz, dwa, trzy! 🪥🦊 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-02-10 12:00",
+  "youtube": "https://youtube.com/shorts/VqBpR-EF0T8"
  },
  "JP-short-057-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-057-1-pl-1228-0234.mp4",
   "duration": 40.2,
   "rendered": "2026-12-28 02:34 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/katten-hander/pl/katten-hander-1-skumskagg-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 057-1 stående: Broda z piany! 🫧🐱 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-02-13 12:00",
+  "youtube": "https://youtube.com/shorts/230XXfxio4k"
  },
  "JP-short-057-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-057-2-pl-1228-0319.mp4",
   "duration": 36.8,
   "rendered": "2026-12-28 03:19 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/katten-hander/pl/katten-hander-2-bla-flacken-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 057-2 stående: Gdzie jest niebieska plamka? 💙🐱 (polska)",
-  "approved": 1798424870961
+  "approved": 1798424870961,
+  "publish": "2027-02-14 12:00",
+  "youtube": "https://youtube.com/shorts/Rutp1oQKWGU"
  },
  "JP-short-059-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-059-1-pl-1228-0234.mp4",
   "duration": 38.1,
   "rendered": "2026-12-28 02:34 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/raven-blabar/pl/raven-blabar-1-korgen-och-bla-tunga-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 059-1 stående: Niebieski języczek! 🫐🦊 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-03-07 12:00",
+  "youtube": "https://youtube.com/shorts/9iC1-LfQqL8"
  },
  "JP-short-059-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-059-2-pl-1228-0234.mp4",
   "duration": 42.5,
   "rendered": "2026-12-28 02:34 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/raven-blabar/pl/raven-blabar-2-var-finns-fler-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 059-2 stående: Gdzie są jeszcze jagody? 🫐🦊 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-03-08 12:00",
+  "youtube": "https://youtube.com/shorts/nvocDFl55fs"
  },
  "JP-short-060-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-060-1-pl-1228-0319.mp4",
   "duration": 29.4,
   "rendered": "2026-12-28 03:19 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-pottan/pl/kaninen-pottan-1-du-kissade-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 060-1 stående: Hura! Siusiu w nocniczku! 🚽🐰 (polska)",
-  "approved": 1798424870961
+  "approved": 1798424870961,
+  "publish": "2027-02-15 12:00",
+  "youtube": "https://youtube.com/shorts/hnozb0TI6gw"
  },
  "JP-short-060-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-060-2-pl-1228-0334.mp4",
   "duration": 32.2,
   "rendered": "2026-12-28 03:34 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-pottan/pl/kaninen-pottan-2-var-ar-toarullen-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 060-2 stående: Gdzie jest papier toaletowy? 🧻🐰 (polska)",
-  "approved": 1798425393378
+  "approved": 1798425393378,
+  "publish": "2027-02-16 12:00",
+  "youtube": "https://youtube.com/shorts/maIxT70IpZE"
  },
  "JP-short-046-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-046-1-pl-1228-0235.mp4",
   "duration": 37.6,
   "rendered": "2026-12-28 02:35 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-doktorn/pl/doktorn-1-dunk-dunk-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 046-1 stående: Słuchamy, słuchamy… bum, bum! 🩺🐰 (polska)",
-  "approved": 1798425393378
+  "approved": 1798425393378,
+  "publish": "2027-02-01 12:00",
+  "youtube": "https://youtube.com/shorts/Uh6wsTwYe9M"
  },
  "JP-short-046-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-046-2-pl-1228-0320.mp4",
   "duration": 41.0,
   "rendered": "2026-12-28 03:20 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-doktorn/pl/doktorn-2-gapa-aaa-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 046-2 stående: Buzia szeroko… aaa! 🩺🐰 (polska)",
-  "approved": 1798424870961
+  "approved": 1798424870961,
+  "publish": "2027-02-04 12:00",
+  "youtube": "https://youtube.com/shorts/6WhHPhRDpS0"
  },
  "JP-short-046-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-046-3-pl-1228-0334.mp4",
   "duration": 36.0,
   "rendered": "2026-12-28 03:34 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-doktorn/pl/doktorn-3-var-ar-leoparden-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 046-3 stående: Gdzie jest lamparcik? 🐆🐰 (polska)",
-  "approved": 1798425393378
+  "approved": 1798425393378,
+  "publish": "2027-02-07 12:00",
+  "youtube": "https://youtube.com/shorts/Vy2SdC4ZE7c"
  },
  "JP-short-026-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-1-pl-1228-0235.mp4",
   "duration": 34.0,
   "rendered": "2026-12-28 02:35 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran/pl/zebran-1-en-kudde-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 026-1 stående: Poduszka dla zebry! 🦓🌙 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-14 12:00",
+  "youtube": "https://youtube.com/shorts/I9xzuBxXwTY"
  },
  "JP-short-026-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-2-pl-1228-0235.mp4",
   "duration": 25.6,
   "rendered": "2026-12-28 02:35 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran/pl/zebran-2-tittut-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 026-2 stående: A kuku! Gdzie jest zebra? 🦓 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-17 12:00",
+  "youtube": "https://youtube.com/shorts/5yvgrQyyOHc"
  },
  "JP-short-026-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-3-pl-1228-0235.mp4",
   "duration": 25.3,
   "rendered": "2026-12-28 02:36 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran/pl/zebran-3-god-natt-lampan-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 026-3 stående: Dobranoc, lampko! 🌙🦓 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-21 12:00",
+  "youtube": "https://youtube.com/shorts/jKHGSQJLMyU"
  },
  "JP-short-026-4-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-4-pl-1228-0236.mp4",
   "duration": 36.8,
   "rendered": "2026-12-28 02:36 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran/pl/zebran-4-var-ar-nallen-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 026-4 stående: Gdzie jest miś? 🧸🦓 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-25 12:00",
+  "youtube": "https://youtube.com/shorts/MzGZ64YvF94"
  },
  "JP-short-027-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-1-pl-1228-0236.mp4",
   "duration": 33.3,
   "rendered": "2026-12-28 02:36 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/pl/zebran-plockar-1-en-korg-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 027-1 stående: Koszyk na zabawki! 🧺🦓 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-16 12:00",
+  "youtube": "https://youtube.com/shorts/aCW-WTTgLXs"
  },
  "JP-short-027-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-2-pl-1228-0321.mp4",
   "duration": 36.8,
   "rendered": "2026-12-28 03:21 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/pl/zebran-plockar-2-en-radio-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 027-2 stående: Czas na sprzątanie? 📻🦓 (polska)",
-  "approved": 1798424870961
+  "approved": 1798424870961,
+  "publish": "2027-01-20 12:00",
+  "youtube": "https://youtube.com/shorts/1MTAsETf6mU"
  },
  "JP-short-027-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-3-pl-1228-0236.mp4",
   "duration": 31.0,
   "rendered": "2026-12-28 02:36 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/pl/zebran-plockar-3-ett-tva-i-korgen-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 027-3 stående: Raz, dwa… do koszyka! 🧺🦆 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-24 12:00",
+  "youtube": "https://youtube.com/shorts/a0o5hEsFMMk"
  },
  "JP-short-027-4-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-4-pl-1228-0236.mp4",
   "duration": 35.1,
   "rendered": "2026-12-28 02:36 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/pl/zebran-plockar-4-var-ar-bollen-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 027-4 stående: Gdzie jest piłka? ⚽🦓 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-27 12:00",
+  "youtube": "https://youtube.com/shorts/C1HUlOKjK2Q"
  },
  "JP-short-028-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-028-1-pl-1228-0236.mp4",
   "duration": 40.9,
   "rendered": "2026-12-28 02:36 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-sanden/pl/sanden-1-en-hink-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 028-1 stående: Wiaderko dla lamparcika! 🪣🐆 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-18 12:00",
+  "youtube": "https://youtube.com/shorts/52PnFCpmZKs"
  },
  "JP-short-028-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-028-2-pl-1228-0237.mp4",
   "duration": 37.3,
   "rendered": "2026-12-28 02:37 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-sanden/pl/sanden-2-hinkhatt-och-sandkakor-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 028-2 stående: Czapka z wiaderka! 🪣🐆 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-22 12:00",
+  "youtube": "https://youtube.com/shorts/iMAngFkhDtg"
  },
  "JP-short-028-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-028-3-pl-1228-0237.mp4",
   "duration": 37.3,
   "rendered": "2026-12-28 02:37 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-sanden/pl/sanden-3-var-ar-spaden-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 028-3 stående: Gdzie jest łopatka? 🏖️🐆 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-26 12:00",
+  "youtube": "https://youtube.com/shorts/IjM6-PBQX5Q"
  },
  "JP-short-028-4-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-028-4-pl-1228-0237.mp4",
   "duration": 39.0,
   "rendered": "2026-12-28 02:37 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-sanden/pl/sanden-4-plask-plask-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 028-4 stående: Chlup, chlup! Kółko do pływania! 🛟🐆 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-29 12:00",
+  "youtube": "https://youtube.com/shorts/yFFjnEtPGno"
  },
  "JP-short-029-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-029-1-pl-1228-0237.mp4",
   "duration": 41.0,
   "rendered": "2026-12-28 02:37 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-applen/pl/applen-1-en-korg-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 029-1 stående: Koszyk na jabłka! 🧺🍎 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-30 12:00",
+  "youtube": "https://youtube.com/shorts/QllKWGdcGvA"
  },
  "JP-short-029-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-029-2-pl-1228-0237.mp4",
   "duration": 38.4,
   "rendered": "2026-12-28 02:37 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-applen/pl/applen-2-vips-i-korgen-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 029-2 stående: Do koszyka… pyk! 🍎🐆 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-02-02 12:00",
+  "youtube": "https://youtube.com/shorts/IJX5QBwBQgo"
  },
  "JP-short-029-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-029-3-pl-1228-0237.mp4",
   "duration": 43.4,
   "rendered": "2026-12-28 02:38 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-applen/pl/applen-3-var-ar-applet-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 029-3 stående: Gdzie jest ostatnie jabłko? 🍎🐆 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-02-05 12:00",
+  "youtube": "https://youtube.com/shorts/7JRfivVk0MY"
  },
  "JP-short-029-4-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-029-4-pl-1228-0238.mp4",
   "duration": 31.5,
   "rendered": "2026-12-28 02:38 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-applen/pl/applen-4-tittut-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 029-4 stående: A kuku na jabłonce! 🌳🐆 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-02-08 12:00",
+  "youtube": "https://youtube.com/shorts/6bgYh0u0-dE"
  },
  "JP-short-020-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-020-1-pl-1228-0238.mp4",
@@ -26786,126 +26892,154 @@
   "duration": 35.4,
   "rendered": "2026-12-28 02:38 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/hunden-leker/pl/hunden-leker-1-var-ar-bollen-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 021-2 stående: Gdzie jest piłka? 🐶⚽ (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-11 12:00",
+  "youtube": "https://youtube.com/shorts/z_yPi40U3hY"
  },
  "JP-short-021-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-021-1-pl-1228-0238.mp4",
   "duration": 36.4,
   "rendered": "2026-12-28 02:38 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/hunden-leker/pl/hunden-leker-2-en-stege-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 021-1 stående: Drabinka dla pieska! 🐶🪜 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-10 12:00",
+  "youtube": "https://youtube.com/shorts/3AGsPiW_8IU"
  },
  "JP-short-022-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-1-pl-1228-0321.mp4",
   "duration": 24.7,
   "rendered": "2026-12-28 03:21 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/pl/kaninen-frukost-1-en-banan-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 022-1 stående: Banan dla króliczka! 🐰🍌 (polska)",
-  "approved": 1798424870961
+  "approved": 1798424870961,
+  "publish": "2027-03-03 12:00",
+  "youtube": "https://youtube.com/shorts/XjAAeR11xso"
  },
  "JP-short-022-4-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-4-pl-1228-0239.mp4",
   "duration": 26.7,
   "rendered": "2026-12-28 02:39 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/pl/kaninen-frukost-2-mjolkmustasch-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 022-4 stående: Wąsy z mleka! 🥛🐰 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-03-06 12:00",
+  "youtube": "https://youtube.com/shorts/4Fk49y4VUWc"
  },
  "JP-short-023-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-023-1-pl-1228-0239.mp4",
   "duration": 38.6,
   "rendered": "2026-12-28 02:39 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/pl/bjornen-hander-1-hal-tval-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 023-1 stående: Jakie śliskie mydełko! 🧼🐻 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-28 12:00",
+  "youtube": "https://youtube.com/shorts/rX1Ax8STW7I"
  },
  "JP-short-023-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-023-3-pl-1228-0258.mp4",
   "duration": 34.2,
   "rendered": "2026-12-28 02:58 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/pl/bjornen-hander-2-var-ar-honungen-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 023-3 stående: Gdzie jest miód? 🍯🐻 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-02-03 12:00",
+  "youtube": "https://youtube.com/shorts/q4W6SHSdZuI"
  },
  "JP-short-022-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-2-pl-1228-0239.mp4",
   "duration": 37.4,
   "rendered": "2026-12-28 02:39 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/pl/kaninen-frukost-3-tittut-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 022-2 stående: A gdzie jest króliczek? 🐰🥪 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-03-04 12:00",
+  "youtube": "https://youtube.com/shorts/xw2wfiPi8_Y"
  },
  "JP-short-022-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-3-pl-1228-0239.mp4",
   "duration": 20.9,
   "rendered": "2026-12-28 02:39 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/pl/kaninen-frukost-4-var-ar-glaset-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 022-3 stående: Gdzie jest szklanka mleka? 🥛🐰 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-03-05 12:00",
+  "youtube": "https://youtube.com/shorts/ntLPszuHWAw"
  },
  "JP-short-023-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-023-2-pl-1228-0239.mp4",
   "duration": 18.2,
   "rendered": "2026-12-28 02:39 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/pl/bjornen-hander-3-gnugga-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 023-2 stående: Myju, myju… czysta! 🍯🐻 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-31 12:00",
+  "youtube": "https://youtube.com/shorts/jPFnUNK5jrU"
  },
  "JP-short-023-4-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-023-4-pl-1228-0239.mp4",
   "duration": 43.4,
   "rendered": "2026-12-28 02:40 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/pl/bjornen-hander-4-klapp-klapp-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 023-4 stående: Klap, klap, klap! 👏🐻 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-02-06 12:00",
+  "youtube": "https://youtube.com/shorts/kQNFxIHX9eU"
  },
  "JP-short-024-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-1-pl-1228-0240.mp4",
   "duration": 29.6,
   "rendered": "2026-12-28 02:40 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/pl/lammet-klar-1-en-rod-mossa-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 024-1 stående: Czerwona czapka dla baranka! 🐑❤️ (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-12 12:00",
+  "youtube": "https://youtube.com/shorts/_ltdl7d75Nc"
  },
  "JP-short-024-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-2-pl-1228-0240.mp4",
   "duration": 21.4,
   "rendered": "2026-12-28 02:40 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/pl/lammet-klar-2-tittut-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 024-2 stående: A kuku! Gdzie jest baranek? 🐑 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-15 12:00",
+  "youtube": "https://youtube.com/shorts/IWwHaFJbcnw"
  },
  "JP-short-024-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-3-pl-1228-0240.mp4",
   "duration": 28.1,
   "rendered": "2026-12-28 02:40 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/pl/lammet-klar-3-var-ar-stovlarna-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 024-3 stående: Gdzie są kaloszki? 🐑👢 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-19 12:00",
+  "youtube": "https://youtube.com/shorts/kTKmORu_W-s"
  },
  "JP-short-024-4-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-4-pl-1228-0240.mp4",
   "duration": 23.1,
   "rendered": "2026-12-28 02:40 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/pl/lammet-klar-4-stamp-stamp-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 024-4 stående: Tup, tup, tup! 🐑👢 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-23 12:00",
+  "youtube": "https://youtube.com/shorts/U7xupkpdfbQ"
  },
  "JP-short-020-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-020-3-pl-1228-0240.mp4",
@@ -26923,9 +27057,11 @@
   "duration": 38.3,
   "rendered": "2026-12-28 02:40 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/hunden-leker/pl/hunden-leker-3-kliv-kliv-hopp-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 021-3 stående: Krok, krok, krok… i hop! 🐶🪜 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-13 12:00",
+  "youtube": "https://youtube.com/shorts/gj053OTRZMc"
  },
  "068-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/068-pl-1228-2107.mp4",
@@ -27182,63 +27318,77 @@
   "duration": 23.9,
   "rendered": "2026-12-29 17:55 (ny, stående helskärm, 24 s)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/shorts/01-god-natt-kon-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 093-1: God natt, kon",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-07 17:00",
+  "youtube": "https://youtube.com/shorts/6KU_H022CSQ"
  },
  "short-093-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-093-2-staende-1229-1755.mp4",
   "duration": 20.4,
   "rendered": "2026-12-29 17:55 (ny, stående helskärm, 20 s)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/shorts/02-grisen-som-en-boll-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 093-2: Grisen sover som en boll",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-10 17:00",
+  "youtube": "https://youtube.com/shorts/kC9-a_QpEP8"
  },
  "short-098-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-098-2-staende-1229-1803.mp4",
   "duration": 19.9,
   "rendered": "2026-12-29 18:03 (ny, stående helskärm med närbild på äpplet, 20 s)",
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/shorts/02-var-ar-applet-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 098-2: Var är äpplet?",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-11 17:00",
+  "youtube": "https://youtube.com/shorts/FOMDXW8x3n4"
  },
  "short-093-3-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-093-3-staende-1229-1807.mp4",
   "duration": 25.9,
   "rendered": "2026-12-29 18:07 (ny, stående helskärm, 26 s)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/shorts/03-under-honans-vinge-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 093-3: Under hönans vinge",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-13 17:00",
+  "youtube": "https://youtube.com/shorts/owRFRxaLOpA"
  },
  "short-098-3-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-098-3-staende-1229-1812.mp4",
   "duration": 30.0,
   "rendered": "2026-12-29 18:12 (ny, stående helskärm, 30 s)",
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/shorts/03-vem-puffar-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 098-3: Vem puffar?",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-14 17:00",
+  "youtube": "https://youtube.com/shorts/h0NO-o50oVY"
  },
  "short-098-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-098-1-staende-1229-1821.mp4",
   "duration": 23.2,
   "rendered": "2026-12-29 18:22 (ny, stående helskärm, 23 s)",
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/shorts/01-dra-dra-loss-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 098-1: Dra, dra … loss!",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-08 17:00",
+  "youtube": "https://youtube.com/shorts/3ZdTr_Z1z0g"
  },
  "short-069-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-069-1-staende-1229-1826.mp4",
   "duration": 20.8,
   "rendered": "2026-12-29 18:27 (ny, stående helskärm, 21 s)",
   "file": "avsnitt/069-raven-och-applena-i-boken/shorts/01-applet-pa-huvudet-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 069-1: Äpplet på huvudet",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-06 17:00",
+  "youtube": "https://youtube.com/shorts/IIylNO654bc"
  },
  "short-068-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-068-1-staende-1229-1854.mp4",
@@ -27256,9 +27406,11 @@
   "duration": 34.4,
   "rendered": "2026-12-29 18:54 (ny, stående helskärm, 34 s)",
   "file": "avsnitt/069-raven-och-applena-i-boken/shorts/02-lovhogen-snarkar-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 069-2: Lövhögen snarkar",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-09 17:00",
+  "youtube": "https://youtube.com/shorts/rZqBjaNrkbE"
  },
  "short-068-3-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-068-3-staende-1229-1903.mp4",
@@ -27287,9 +27439,11 @@
   "duration": 19.9,
   "rendered": "2026-12-29 19:10 (ny, stående helskärm, 20 s)",
   "file": "avsnitt/069-raven-och-applena-i-boken/shorts/03-vad-ritar-kritan-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 069-3: Vad ritar kritan",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-12 17:00",
+  "youtube": "https://youtube.com/shorts/Ecnyqm_URog"
  },
  "short-067-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-067-1-staende-1229-1950.mp4",
