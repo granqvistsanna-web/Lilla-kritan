@@ -1,5 +1,5 @@
 {
- "at": 1798879159,
+ "at": 1798879163,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb-3.mp4",
@@ -132,11 +132,6 @@
    "vad": "förhandsvideo",
    "koad": 1798879052,
    "start": 1798879157
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/",
-   "vad": "render",
-   "koad": 1798879139
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta",
