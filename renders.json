@@ -1,14 +1,6 @@
 {
- "at": 1798872135,
+ "at": 1798872188,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/rendera-hav.sh",
-   "vad": "render",
-   "koad": 1798846126,
-   "start": 1798846126,
-   "slut": 1798846366,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hav.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "tabort.py",
    "vad": "render",
    "koad": 1798872083,
-   "start": 1798872083
+   "start": 1798872083,
+   "slut": 1798872187,
+   "kod": 0
   },
   {
    "text": "tabort.py",
