@@ -1,5 +1,5 @@
 {
- "at": 1798877138,
+ "at": 1798877197,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -7,14 +7,6 @@
    "koad": 1798875159,
    "start": 1798875280,
    "slut": 1798875462,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta",
-   "vad": "render",
-   "koad": 1798875275,
-   "start": 1798875411,
-   "slut": 1798875428,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "forhand.sh",
    "vad": "render",
    "koad": 1798876696,
-   "start": 1798877133
+   "start": 1798877133,
+   "slut": 1798877196,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/karta-polen.mp4",
