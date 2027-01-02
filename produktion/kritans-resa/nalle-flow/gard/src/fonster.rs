@@ -319,7 +319,7 @@ impl FonsterFilm {
         let mut tid: Vec<(String, f64)> = vec![]; let f = &self.fika;
         match self.del {
             Fika => {
-                m.extend([(f.paus, "17"), (f.vill, "18"), (f.kul, "19"), (f.tid[0].rit[0] + 0.3, "20"), (f.dricker, "30"), (f.mjolk, "30b"), (f.tid[0].mer, "23b"), (f.tid[1].mer, "26b"), (f.tid[1].mer2, "26c"), (f.tid[2].mer, "28b"), (f.tack, "31"), (f.aker, "32")]);
+                m.extend([(f.paus, "17"), (f.vill, "18"), (f.kul, "19"), (f.tid[0].rit[0] + 0.3, "20"), (f.mjolk, "30b"), (f.tid[0].mer, "23b"), (f.tid[1].mer, "26b"), (f.tid[1].mer2, "26c"), (f.tid[2].mer, "28b"), (f.tack, "31"), (f.aker, "32")]);
                 e.extend([(f.brum, "nalle-glad/nalle-glad-1", -10.1), (f.ner[0], "prassel-tyg/prassel-tyg-1", -10.), (f.upp[0], "prassel-tyg/prassel-tyg-1", -10.), (f.klunk, "slurp/slurp-5", -14.), (f.tack + 1.0, "nalle-nojd/nalle-nojd-2", -14.), (f.tut, "leksakstut/leksakstut-2", -6.)]);
                 for (j, d) in f.tid.iter().enumerate() {
                     m.extend([(d.fraga, SAKER[j].r[0]), (d.namn, SAKER[j].r[1]), (d.fakta, SAKER[j].r[2])]);
