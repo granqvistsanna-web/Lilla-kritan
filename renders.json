@@ -1,5 +1,5 @@
 {
- "at": 1798875253,
+ "at": 1798875257,
  "jobb": [
   {
    "text": "koll.py",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/karta-australien.mp4",
    "vad": "render",
-   "koad": 1798875135
+   "koad": 1798875135,
+   "start": 1798875256
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
