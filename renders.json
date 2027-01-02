@@ -1,5 +1,5 @@
 {
- "at": 1798882279,
+ "at": 1798882292,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
@@ -120,6 +120,11 @@
    "start": 1798882215,
    "slut": 1798882279,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/stader-mix/spel.sh",
+   "vad": "render",
+   "koad": 1798882291
   }
  ]
 }
