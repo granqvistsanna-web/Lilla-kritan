@@ -1,5 +1,5 @@
 {
- "at": 1798878376,
+ "at": 1798878378,
  "jobb": [
   {
    "text": "satt.sh",
@@ -8,14 +8,6 @@
    "start": 1798877307,
    "slut": 1798877605,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/brasilia-fika-brasilia-snabb.mp4",
-   "vad": "render",
-   "koad": 1798877137,
-   "start": 1798877394,
-   "slut": 1798877575,
-   "kod": 1
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film",
    "vad": "render",
    "koad": 1798878242,
-   "start": 1798878348
+   "start": 1798878348,
+   "slut": 1798878377,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-australien.mp4",
