@@ -1,14 +1,6 @@
 {
- "at": 1798882140,
+ "at": 1798882160,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-rost-snabb.mp4",
-   "vad": "render",
-   "koad": 1798880348,
-   "start": 1798880348,
-   "slut": 1798880350,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-rost-snabb-2.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/stader-mix/intro/intro-stader.mp4",
    "vad": "render",
    "koad": 1798882138,
-   "start": 1798882138
+   "start": 1798882138,
+   "slut": 1798882160,
+   "kod": 0
   }
  ]
 }
