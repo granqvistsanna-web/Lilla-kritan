@@ -1,5 +1,5 @@
 {
- "at": 1798879331,
+ "at": 1798879368,
  "jobb": [
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798878588,
    "start": 1798878648,
    "slut": 1798878964,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798878667,
-   "start": 1798878757,
-   "slut": 1798878771,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/",
    "vad": "render",
    "koad": 1798879262,
-   "start": 1798879262
+   "start": 1798879262,
+   "slut": 1798879367,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-australien.mp4",
