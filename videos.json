@@ -27136,9 +27136,11 @@
   "duration": 292.2,
   "rendered": "2026-12-29 18:41 (En ruta rättad vid klippet till nallen, 1:44. Allt annat som förut. Shannys röst. Ingen människa har lyssnat. Nallens mums, tack och hej då är bytta mot ljud utan ord.)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-107-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "107 The Bus to the Jungle (engelska)",
-  "approved": 1798660327200
+  "approved": 1798660327200,
+  "publish": "2027-02-05 09:00",
+  "youtube": "https://youtu.be/MP2a74lUAWY"
  },
  "107-de": {
   "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/107-de-1230-0201.mp4",
