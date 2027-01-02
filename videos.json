@@ -27674,6 +27674,12 @@
   "rendered": "2027-01-02 10:40 (Utkast 1 (38:04), byggt ur dagens förhandsvisningar: Stockholm, London, Paris, Kapstaden, Washington, Tokyo. Mellan resorna de tio nya spelen och fem Gissa ljudet: kikaren, trafikljuset, fiolen (5:11); högtalaren, sparkcykeln, klockan (11:42); kameran, dragspelet, köket (17:58); solglasögonen, glödlampan, trumman (24:33); ljuset, taxin, gitarren (31:04). Stockholm klipper nu på gruppbilden, före nallens närbild (5:10). Lyssna på 12:01–12:09: mellanrummets musik tonas bort medan högtalaren spelar sin egen. Introts röda färg och titeln Städer är Claudes val. Ingen har lyssnat på ljudet.)",
   "file": "produktion/youtube/mix/stader-mix/stader-mix-utkast-1.mp4",
   "status": "granska",
-  "name": "Resa med nallen: städer (mix), utkast 1"
+  "name": "Resa med nallen: städer (mix), utkast 1",
+  "stills": [
+   {
+    "label": "Miniatyr (förslag 2/1): koltrasten, tvättbjörnen, pärlhönan och glasögonfågeln",
+    "src": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/mix-stader-miniatyr-0102-1250.png"
+   }
+  ]
  }
 }
