@@ -1,5 +1,5 @@
 {
- "at": 1798875015,
+ "at": 1798875027,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798873476,
    "start": 1798873552,
    "slut": 1798873850,
-   "kod": 0
-  },
-  {
-   "text": "tabort.py",
-   "vad": "render",
-   "koad": 1798873541,
-   "start": 1798873572,
-   "slut": 1798873695,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta",
    "vad": "render",
    "koad": 1798875012,
-   "start": 1798875013
+   "start": 1798875013,
+   "slut": 1798875026,
+   "kod": 0
   }
  ]
 }
