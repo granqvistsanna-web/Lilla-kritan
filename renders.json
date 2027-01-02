@@ -1,5 +1,5 @@
 {
- "at": 1798872309,
+ "at": 1798872310,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-mada.sh",
@@ -126,6 +126,12 @@
    "vad": "render",
    "koad": 1798872284,
    "start": 1798872299
+  },
+  {
+   "text": "koll.py",
+   "vad": "render",
+   "koad": 1798872309,
+   "start": 1798872309
   }
  ]
 }
