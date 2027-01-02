@@ -175,7 +175,7 @@ const STRA: [f64; 3] = [335., 806., 520.];
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Tukan => &[(BUSKE, -2350., 806., 120.), (BUSKE, 820., 806., 130.)],
+        Tukan => &[(BUSKE, 820., 806., 130.)],   // busken vid gatan i vägen in är borta: den såg ut att sväva framför mangoträdet (Sanna 2/1)
         Katedral => &[(SAVTRAD, -1330., 792., 330.), (BUSKE, -980., 806., 120.), (SAVTRAD, 900., 790., 340.), (BUSKE, 1300., 806., 130.)],
         Bro => &[(SAVTRAD, -1500., 794., 340.), (PALM, -900., 794., 560.), (PALM2, 1900., 792., 430.), (PALM, 2150., 796., 600.), (PALM2, 2900., 794., 450.)],
         Kapybara => &[(PALM2, -1500., 792., 440.), (PALM, -1250., 796., 600.), (PALM, 1050., 794., 600.), (PALM2, 1330., 792., 430.), (VASS, 1750., 800., 330.), (PALM, 2300., 794., 610.)],
