@@ -1,5 +1,5 @@
 {
- "at": 1798899916,
+ "at": 1798899918,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1798899336,
    "slut": 1798899775,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798899917
   }
  ]
 }
