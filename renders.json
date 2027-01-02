@@ -1,14 +1,6 @@
 {
- "at": 1798875736,
+ "at": 1798875756,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-en-snabb.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798874161,
-   "start": 1798874161,
-   "slut": 1798874188,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-en-snabb.mp4",
    "vad": "förhandsvideo",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film",
    "vad": "render",
    "koad": 1798875422,
-   "start": 1798875512
+   "start": 1798875512,
+   "slut": 1798875755,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/karta-kuba.mp4",
