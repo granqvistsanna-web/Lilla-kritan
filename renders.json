@@ -1,5 +1,5 @@
 {
- "at": 1798878250,
+ "at": 1798878252,
  "jobb": [
   {
    "text": "produktion/youtube/mix/stader-mix/kallor/aldre/spelen-forhandsvisning-fore-skuggan.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "foga.sh",
    "vad": "render",
-   "koad": 1798877752
+   "koad": 1798877752,
+   "start": 1798878251
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
