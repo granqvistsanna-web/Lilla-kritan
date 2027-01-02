@@ -5,15 +5,15 @@ rendering 997 frames
 stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
-frames 100/997 (10%) 2.7s
-frames 200/997 (20%) 3.4s
-frames 300/997 (30%) 4.4s
-frames 399/997 (40%) 5.5s
-frames 499/997 (50%) 6.4s
-frames 599/997 (60%) 7.3s
-frames 698/997 (70%) 8.2s
-frames 798/997 (80%) 9.6s
-frames 898/997 (90%) 10.6s
-frames 997/997 (100%) 11.8s
-wrote film/mada-lemuren-snabb.mp4 in 12.7s
-film/mada-lemuren-snabb.mp4 frames 0..997 (0.00s..33.23s) 960x540 in 12.7s
+frames 100/997 (10%) 3.0s
+frames 200/997 (20%) 4.2s
+frames 300/997 (30%) 5.5s
+frames 399/997 (40%) 7.2s
+frames 499/997 (50%) 8.7s
+frames 599/997 (60%) 10.8s
+frames 698/997 (70%) 12.7s
+frames 798/997 (80%) 15.3s
+frames 898/997 (90%) 16.6s
+frames 997/997 (100%) 18.5s
+wrote film/mada-lemuren.mp4 in 22.0s
+film/mada-lemuren.mp4 frames 0..997 (0.00s..33.23s) 1920x1080 in 22.0s

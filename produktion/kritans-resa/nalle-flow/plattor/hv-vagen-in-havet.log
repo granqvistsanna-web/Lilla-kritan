@@ -1,15 +1,15 @@
 rendering 504 frames
-frames 51/504 (10%) 1.3s
-frames 101/504 (20%) 1.5s
-frames 152/504 (30%) 1.8s
-frames 202/504 (40%) 2.0s
+frames 51/504 (10%) 1.5s
+frames 101/504 (20%) 1.9s
+frames 152/504 (30%) 2.4s
+frames 202/504 (40%) 2.8s
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
 WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
-frames 252/504 (50%) 2.2s
-frames 303/504 (60%) 2.6s
-frames 353/504 (70%) 2.8s
-frames 404/504 (80%) 3.2s
-frames 454/504 (90%) 3.4s
-frames 504/504 (100%) 4.0s
-wrote film/hav-vagen-in-havet-snabb.mp4 in 4.4s
-film/hav-vagen-in-havet-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 4.4s
+frames 252/504 (50%) 3.2s
+frames 303/504 (60%) 3.8s
+frames 353/504 (70%) 4.5s
+frames 404/504 (80%) 5.1s
+frames 454/504 (90%) 5.7s
+frames 504/504 (100%) 6.4s
+wrote film/hav-vagen-in-havet.mp4 in 9.6s
+film/hav-vagen-in-havet.mp4 frames 0..504 (0.00s..16.80s) 1920x1080 in 9.6s

@@ -243,7 +243,7 @@ fn effekt(n: &str) -> String { format!("assets/ljud/effekter/{n}/{n}-1.m4a") }
 fn lank(fil: &str) -> String { fil.replace('/', "_") }
 
 impl GissaLjud {
-    pub fn new(sak_namn: &str, en: bool, sist: bool) -> Self {
+    pub fn new(sak_namn: &str, en: bool, pl: bool, sist: bool) -> Self {
         let json = std::fs::read_to_string(format!("{}/data/{sak_namn}.json", env!("CARGO_MANIFEST_DIR"))).expect("data/<sak>.json: kör prep.py");
         let sak: SakData = serde_json::from_str(&json).expect("data/<sak>.json");
         let (mapp, nr, lat, liv) = sak_info(sak_namn);
@@ -272,7 +272,7 @@ impl GissaLjud {
         let fot = ((x0 + x1) / 2., y1);
 
         // röster (gissa.js KOMBO, ljudforst: hör du / vem låter så i två varianter efter röst-nr)
-        let r = if en { "assets/ljud/roster/en" } else { "assets/ljud/roster" };
+        let r = if en { "assets/ljud/roster/en" } else if pl { "assets/ljud/roster/pl" } else { "assets/ljud/roster" };
         let hmm = ["hmm-3", "hmm-4", "hmm-1", "hmm-4", if en { "hmm-5" } else { "hmm-3" }][nr as usize - 1];
         let hmm = if en { undrar(sak_namn).map(|n| format!("undrar-{n}")) } else { None }.unwrap_or(hmm.to_string());
         for n in 1..=3 { niva[&format!("assets/ljud/roster/en/undrar-{n}.m4a")] = serde_json::json!({ "x": 0.75 }); }   // lite svagare än frågan, som de andra hmm
@@ -280,9 +280,9 @@ impl GissaLjud {
         let v = (nr - 1) % 2 + 1;
         let fordon = FORDON.contains(&sak_namn);   // hor-du-2 säger "Vem är det?", hor-du-3 "Vad är det?"
         let (hmm, hejda, hor, vem) = (format!("{r}/{hmm}.m4a"), format!("{r}/{hejda}.m4a"), format!("{r}/hor-du-{}.m4a", if v == 2 && fordon { 3 } else { v }), format!("{r}/{}-later-sa-{v}.m4a", if fordon { "vad" } else { "vem" }));
-        let egen = if en { format!("{GISSA}/{mapp}/en") } else { format!("{GISSA}/{mapp}") };
-        // bokstäverna: bara på svenska (engelskan får egna ord). En rad som inte är inspelad än får en textremsa och en uppskattad längd
-        let bokdata: Option<BokData> = std::env::var("BOKSTAVER").ok().filter(|v| !en && !v.is_empty() && v != "0").map(|_| {
+        let egen = if en { format!("{GISSA}/{mapp}/en") } else if pl { format!("{GISSA}/{mapp}/pl") } else { format!("{GISSA}/{mapp}") };
+        // bokstäverna: bara på svenska (engelskan får egna ord, polskan har inga). En rad som inte är inspelad än får en textremsa och en uppskattad längd
+        let bokdata: Option<BokData> = std::env::var("BOKSTAVER").ok().filter(|v| !en && !pl && !v.is_empty() && v != "0").map(|_| {
             let alla: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("{ROT}/{BOK}/bokstaver.json")).expect("bokstaver.json")).expect("bokstaver.json");
             serde_json::from_value(alla[sak_namn].clone()).unwrap_or_else(|e| panic!("{sak_namn} i bokstaver.json: {e}"))
         });
@@ -293,7 +293,7 @@ impl GissaLjud {
         let rad = format!("{BOK}/rost/{sak_namn}-rad.m4a");
         // filmens egen säga-rad på svenska (tåget, raketen) går före Shortsens; texten till undertexterna i EGEN_SAGA.
         // Saknas inspelningen gäller Shortsens rad. Nivån: -19,2 LUFS i klippet, som tågets rad (x 0,87 vid -18,0).
-        let egen_saga = if en { None } else { EGEN_SAGA.iter().find(|x| x.0 == sak_namn && finns(x.1)) };
+        let egen_saga = if en || pl { None } else { EGEN_SAGA.iter().find(|x| x.0 == sak_namn && finns(x.1)) };
         if let Some((_, fil, _)) = egen_saga { saga = fil.to_string(); niva[*fil] = serde_json::json!({ "x": 10f32.powf((-19.2 - lufs(fil)) / 20.) }); }
         let nv = &niva[&latfil];
         let latfil_spelas = nv["fil"].as_str().map(String::from).unwrap_or(latfil.clone());
@@ -397,7 +397,7 @@ impl GissaLjud {
         filer.sort(); filer.dedup();
         let bok = bokdata.map(|b| Bok { linje: Linje::las(&b.drag.join(" ")), mitt: b.mitt, t0: bok_t, rit: bok_rit, hopp: rad_t + d_rad - 0.45, ut: f32::MAX, svar: b.svar, saga: b.saga, rad: b.rad });
 
-        let mut v = Self { kontur: Linje::las(&sak.kontur), fyll: Linje::las(&sak.fyll), s, ox, oy, fot, liv, ljud, filer, roster, srt, tyst, egen_text: egen_saga.map(|x| x.2), namn: format!("gissaljud-v2-{sak_namn}{}", if en { "-en" } else { "" }),
+        let mut v = Self { kontur: Linje::las(&sak.kontur), fyll: Linje::las(&sak.fyll), s, ox, oy, fot, liv, ljud, filer, roster, srt, tyst, egen_text: egen_saga.map(|x| x.2), namn: format!("gissaljud-v2-{sak_namn}{}", if en { "-en" } else if pl { "-pl" } else { "" }),
             t: Tider { rit, fyll, svar: svar_t, saga: saga_t, lat: lat_t, liv: liv_t, slut: 0. }, sak, bok, remsor };
         // klippet slutar TOMT efter att saken har lämnat bilden; livets ljud tonas ut med den
         let borta = v.borta();

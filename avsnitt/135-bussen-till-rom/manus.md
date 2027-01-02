@@ -164,7 +164,7 @@ Hugget tar 0,15 s ner och 0,5 s upp. Fisken är en enkel silverform utan ansikte
 | bussen stannar, nallen vänder sig mot oss | 24 *Nu tar bussen en paus.* | bussen tystnar |
 | | 25 *Vill du fika och lära dig mer om Rom, nallen?* | |
 | nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
-| **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
+| **nallen dricker ur muggen**, klunken först | – (ingen replik om mjölken, Sanna 30/12; rad 27 finns inspelad men sägs inte sedan 2/1) | `slurp-5`, `nalle-mums-1` (−12,7) |
 | **turkos rullgardin**, kritan ritar glassen: tre runda kulor i en bägare på ett fat | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | glassen fylls i, rosa, gräddvit och ljusgrön | 30 *En glass!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |

@@ -267,7 +267,7 @@ type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
         // gatan i staden: lyktor, staket i långa rader, granar i grupper, och det gula huset med våfflorna i fönstret
-        Domherre => &[(GRAN2, -3080., 790., 330.), (GRAN3, -2940., 798., 190.), (LYKTA, -2690., 796., 330.), (GRAN2, -2470., 792., 350.), (HUS_GULT, -1980., 794., 430.), (GRAN3, -1690., 798., 180.), (LYKTA, -1500., 796., 330.), (STAKET, -1330., 800., 112.), (STAKET, -1330. + STAKET_STEG, 800., 112.), (STAKET, -1330. + 2. * STAKET_STEG, 800., 112.), (GRAN2, -850., 796., 360.), (BUSKE, -700., 808., 90.), (GRAN3, 1500., 800., 210.), (GRAN2, 1660., 794., 340.), (BUSKE, 1840., 806., 84.)],
+        Domherre => &[(GRAN2, -3080., 790., 330.), (GRAN3, -2940., 798., 190.), (LYKTA, -2690., 796., 330.), (GRAN2, -2470., 792., 350.), (HUS_GULT, -1090., 794., 430.), (GRAN3, -1690., 798., 180.), (LYKTA, -1500., 796., 330.), (STAKET, -1330., 800., 112.), (STAKET, -1330. + STAKET_STEG, 800., 112.), (STAKET, -1330. + 2. * STAKET_STEG, 800., 112.), (GRAN2, -850., 796., 360.), (BUSKE, -700., 808., 90.), (GRAN3, 1500., 800., 210.), (GRAN2, 1660., 794., 340.), (BUSKE, 1840., 806., 84.)],
         Skepp => &[(STAKET, 820., 800., 104.), (STAKET, 820. + 0.93 * STAKET_STEG, 800., 104.), (GRAN3, 1290., 800., 190.), (BUSKE, 1420., 806., 84.)],
         // höga granar hela vägen genom skogen; det röda huset och fågelbordet efter rådjuret
         Radjur => &[(GRAN1, -1620., 806., 820.), (GRAN2, -1240., 798., 470.), (GRAN3, -1060., 802., 230.), (FAGELBORD, 1300., 806., 250.), (HUS_ROTT, 1790., 792., 420.), (GRAN1, 2230., 802., 780.), (GRAN2, 2560., 798., 430.)],

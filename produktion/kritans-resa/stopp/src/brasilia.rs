@@ -313,7 +313,8 @@ impl StoppFilm {
                 let bx = 1180. + (x0 - self.stopp.x) * pp(BRO_Y); let b = || bron(&id, bx, BRO_Y, BAGE_B, BAGE_STEG, false, ctx);
                 let gul = if (0. ..2.7).contains(&gang) { gulkrita::kontur(&id, vec![b()], gang, 13., [bx, BRO_Y - 80.], [bx - 700., BRO_Y - 0.5 * BAGE_B - 50., 2300., 0.5 * BAGE_B + 110.]) } else { Svgr::empty() };
                 let kr = self.stopp.kryp; let slutet = bx + 2. * BAGE_STEG + BAGE_B / 2. + 700.;   // brobanans högra ände: den vilar på en udde, inte i vattnet
-                fframes::svgr!(<g>{udde(t, slutet + 190., ctx)}{spegel(BRO_Y, b())}<g transform={format!("translate({bx:.1} {BRO_Y}) scale(1 {popp:.4}) translate({:.1} {})", -bx, -BRO_Y)}>{gul}{b()}</g>{blank(t, tt)}{i(PALM2, kr - 180., 792., 420.)}{i(BUSKE, kr - 250., 804., 150.)}{i(BUSKE, kr - 20., 800., 138.)}{i(BUSKE, kr + 200., 806., 150.)}{i(PALM, 455., 796., 620.)}</g>)
+                // speglingen bara i vattnet: sjön ritas 40 px högre upp än djurens lager (BG_Y i savann-prov)
+                fframes::svgr!(<g>{udde(t, slutet + 190., ctx)}<g transform="translate(0 -40)" clip-path="url(#sjoyta)"><g transform="translate(0 40)">{spegel(BRO_Y, b())}</g></g><g transform={format!("translate({bx:.1} {BRO_Y}) scale(1 {popp:.4}) translate({:.1} {})", -bx, -BRO_Y)}>{gul}{b()}</g>{blank(t, tt)}{i(PALM2, kr - 180., 792., 420.)}{i(BUSKE, kr - 250., 804., 150.)}{i(BUSKE, kr - 20., 800., 138.)}{i(BUSKE, kr + 200., 806., 150.)}{i(PALM, 455., 796., 620.)}</g>)
             }
             Kapybara => {
                 let k = kapybaran(tt); let gasp = fonster(t, k.gasp[0], k.gasp[1], 0.7); let blund = fonster(t, k.k45 - 0.01, tt.k3 - 0.9, 0.5);

@@ -419,7 +419,7 @@ impl StoppFilm {
                 let skuggan = if (-1.4..HUGG_D[0]).contains(&u) { let sx = traff - 330. * (1. - sim); fframes::svgr!(<g opacity={0.5 * mjuk((u + 1.4) / 0.4)}><path transform={format!("translate({sx:.1} {:.1})", VATTEN_Y + 20.)} d="M34 0 Q14 -11 -14 -4 L-34 -10 L-29 0 L-34 10 L-14 4 Q14 11 34 0 Z" fill="#3E7560" /></g>) } else { Svgr::empty() };
                 let fisk = if u >= HUGG_D[0] && t < tt.k3 { self.nabb(Hager, t).map(|n| { let v = 20. * (TAU * 2.6 * u).sin() * (1. - mjuk((u - 1.2) / 1.2)); fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) rotate({:.1})", n[0] + 8., n[1] + 4., v)}>{bild(FISK, 0., 19., 38., false, ctx)}</g>) }).unwrap_or_else(Svgr::empty) } else { Svgr::empty() };
                 let hela = || fframes::svgr!(<g>{docka("hager")}{fisk.clone()}</g>);
-                let gren = { let gh = GREN_W / GREN.1; let v = 0.35 * (TAU * t / 5.6).sin(); ctx.get_image(GREN.0).map(|im| fframes::svgr!(<image transform={format!("translate({:.1} -56) skewX({v:.3})", x0 + self.stopp.kliv + GREN_DX)} href={im.href()} x={-GREN_W / 2.} y="0" width={GREN_W} height={gh} preserveAspectRatio="none" />)) };
+                let sv = 0.35 * (TAU * t / 5.6).sin(); let gren: Vec<Svgr<'a>> = GRENAR.iter().filter_map(|&(dx, y, sp)| ctx.get_image(GREN.0).map(|im| fframes::svgr!(<image transform={format!("translate({:.1} {y}) skewX({sv:.3}) scale({sp} 1)", x0 + self.stopp.kliv + dx)} href={im.href()} x={-GREN_W / 2.} y="0" width={GREN_W} height={GREN_W / GREN.1} preserveAspectRatio="none" />))).collect();
                 let vass = |dx: f64, y: f64, hh: f64| { let v = 1.2 * (TAU * t / 4.3 + dx).sin(); ctx.get_image(VASS.0).map(|im| fframes::svgr!(<g><ellipse cx={x0 + dx} cy={y - 2.} rx={0.42 * hh * VASS.1} ry="6" fill="#4F8871" opacity="0.35" /><image transform={format!("translate({:.1} {y:.1}) skewX({v:.3})", x0 + dx)} href={im.href()} x={-hh * VASS.1 / 2.} y={-hh} width={hh * VASS.1} height={hh} preserveAspectRatio="none" /></g>)) };
                 fframes::svgr!(<g><clipPath id="roupp"><rect x="-900" y="-400" width="3600" height={400. + VATTEN_Y} /></clipPath><clipPath id="roner"><rect x="-900" y={VATTEN_Y} width="3600" height="300" /></clipPath>
                     {vass(690., 752., 170.)}{skuggan}<g clip-path="url(#roner)" opacity="0.17"><g transform={format!("translate(0 {:.1}) scale(1 -1)", 2. * VATTEN_Y)}>{docka("hagersp")}</g></g>{ben}<g clip-path="url(#roupp)">{hela()}</g>{steg}{plums(u - HUGG_D[0], traff, VATTEN_Y + 4., 1.1)}{gren}{vass(-660., 838., 200.)}{vass(1010., 846., 215.)}</g>)
@@ -440,8 +440,9 @@ impl StoppFilm {
 }
 /// trädradens högra ände från stoppets mitt
 const RAD_R: f64 = -760.;
-/// den hängande grenen: bredden, och mitten från hägerns gömställe
-const GREN_W: f64 = 800.; const GREN_DX: f64 = 60.;
+/// den hängande grenen: fyra exemplar av samma bild, tätt så att kroppen göms. De slutar strax under magen, så att benen syns i gluggen ända ner i vattnet.
+/// Mitten från hägerns gömställe, toppen, och 1 eller -1 (speglad)
+const GREN_W: f64 = 560.; const GRENAR: [(f64, f64, f64); 4] = [(-70., -145., -1.), (200., -145., 1.), (-125., -170., 1.), (95., -175., -1.)];
 thread_local!(static RUTOR: serde_json::Value = serde_json::from_str(include_str!("rom-rutor.json")).expect("rom-rutor.json"));
 
 #[cfg(test)]

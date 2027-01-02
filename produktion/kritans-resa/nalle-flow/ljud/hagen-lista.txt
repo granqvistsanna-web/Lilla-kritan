@@ -79,7 +79,6 @@ delar {'hasten': 24.6, 'ankan': 53.85, 'hunden': 89.76, 'fika': 122.78, 'geten':
 2:10.90   nalle-glad/nalle-glad-1
 2:12.93 MALIN 27-ja-vad-kul.m4a
 2:16.03   slurp/slurp-5
-2:16.63 MALIN 28-nallen-dricker-varm-mjolk.m4a
 2:19.38   nalle-mums/nalle-mums-1
 2:21.13   prassel-tyg/prassel-tyg-1
 2:23.23 MALIN 29-kritan-ritar.m4a

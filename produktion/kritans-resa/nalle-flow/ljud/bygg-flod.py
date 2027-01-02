@@ -38,7 +38,7 @@ STOPP=dict(
 # fikapausen: plattor/fika-floden-tider.txt (fika/src/floden.rs), nivåerna som 104:s, 106:s och 107:s
 F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-floden-tider.txt'))}; l0,l1,l2=(F[f'liv_{i}'] for i in range(3)); svar=lambda i,nr:F[f'fraga_{i}']+L[nr]+.45
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),
-  malin=[m(F['paus'],'26'),m(F['vill'],'27'),m(F['kul'],'28'),m(F['dricker'],'28b'),m(F['rit0_0']-.1,'29')]+[m(F[f'{a}_{i}'],str(30+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[m(F['tack'],'40'),m(F['aker'],'41')],
+  malin=[m(F['paus'],'26'),m(F['vill'],'27'),m(F['kul'],'28'),m(F['rit0_0']-.1,'29')]+[m(F[f'{a}_{i}'],str(30+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[m(F['tack'],'40'),m(F['aker'],'41')],
   eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+2.75,'nalle-mums/nalle-mums-1',-13),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (svar(0,'30'),'nalle-ooo/nalle-ooo-1',-13),(l0+.15,'lera/lera-3',-6),(l0+1.55,'lera/lera-3',-6),(F['fakta_0']+L['32']+.15,'nalle-fniss/nalle-fniss-4',-14),
        (svar(1,'33'),'nalle-hmm/nalle-hmm-1',-13),(l1,'porl/porl-1',-12,2.6),(l1+.5,'prassel-gras/prassel-gras-2',-12),(F['fakta_1']+L['35']+.1,'nalle-ah/nalle-ah-1',-13),

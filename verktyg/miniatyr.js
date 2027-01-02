@@ -161,8 +161,7 @@ function notMarke(g, ljus) {
 // (miniatyr-bok.html .lar), överst till höger om cirkeln, över strimmans kant. Den går fram till x ca 700, så att hjälten får plats.
 function larEtikett(g, lar) {
   const m = el('g', { transform: 'rotate(-4 470 72)', filter: 'url(#mi-skugga)' }, g), r = el('rect', {}, m);
-  const t = text(lar, 0, 92, 54, 400, '#3A2414', m, { 'text-anchor': 'start' }), w = t.getComputedTextLength(), x0 = 270;
-  t.setAttribute('x', x0 + 30);
+  const x0 = 270, t = text(lar, x0 + 30, 92, 54, 400, '#3A2414', m, { 'text-anchor': 'start' }), w = t.getComputedTextLength();   // texten på sin plats direkt: ą och ę får svansen ritad där bokstaven står (2027-01-01, förut hamnade den vid x 0)
   Object.entries({ x: x0, y: 34, width: w + 60, height: 78, rx: 39, fill: '#FFD43B', stroke: '#fff', 'stroke-width': 7 }).forEach(([k, v]) => r.setAttribute(k, v));
 }
 

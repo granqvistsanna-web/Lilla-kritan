@@ -1,0 +1,18 @@
+ryggsacken-blatt  [curious] Något blått.
+ryggsacken-orange  [curious] Något orange.
+ryggsacken-orange-ocksa  [curious] Orange här också.
+ryggsacken-knapp  [curious] En gul knapp.
+ryggsacken-remmar  [happy] Två gröna remmar!
+en-ryggsack  [happy] En ryggsäck!
+kepsen-rott  [curious] Något rött.
+kepsen-rott-ocksa  [curious] Rött här också.
+kepsen-knapp  [curious] En gul knapp.
+kepsen-stjarna  [curious] En gul stjärna.
+kepsen-skarm  [happy] En blå skärm!
+en-keps  [happy] En keps!
+kompassen-gront  [curious] Något grönt.
+kompassen-prick  [curious] En blå prick.
+kompassen-prick-till  [curious] En blå prick till.
+kompassen-ring  [curious] En liten ring.
+kompassen-pil  [happy] En röd pil!
+en-kompass  [happy] En kompass!

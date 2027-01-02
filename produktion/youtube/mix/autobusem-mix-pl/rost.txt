@@ -1,0 +1,69 @@
+# Autobusem w świat (polska resa-mixen till Mała Kredka): Julias nya repliker till spelen mellan resorna. UTKAST 2027-01-01, inte inspelat.
+# Samma spel som i svenska resa-mixen (../resa-mix/plan.md). Det som redan finns på polska spelas inte in igen:
+# vanten (pussel), snögubben (teckningen), ska-vi-lagga, nytt-pussel-1, vad-blir-det-1…3 och hmm-1/3/4.
+# Skrivet efter bilden och kanal-pl/ordlista.md, inte ord för ord. Fristående granskning av en ny Claude-subagent 2027-01-01 (fyra rader ändrade efter den). Ingen polsktalande har läst det. eleven_v4, Julia, en tagning per del.
+
+# Pussel -> assets/ljud/roster/pussel-pl/ (id som i pussel/rost.txt; läggs också in i pussel/pl/rost.txt)
+jul-oppna-2         [happy] Jeszcze jedne puzzle? … Tak!
+jul-oppna-4         [happy] Układamy następne? … Tak!
+jul-oppna-5         [happy] Ojej, kolejne puzzle!
+jul-oppna-8         [happy] Ułożymy jeszcze jedne? … Tak!
+vad-blir-det-4      [curious] Zgadniesz, co to?
+vad-blir-det-5      [curious] Hmm… co to takiego?
+vad-blir-det-6      [curious] Ciekawe, co to będzie?
+hunden-brunt        [curious] Coś brązowego.
+hunden-svans        [curious] Ogonek.
+hunden-tass         [curious] Łapka.
+hunden-ora          [curious] Długie uszko.
+hunden-tunga        [happy] Różowy języczek!
+en-hund             [happy] Piesek!
+katten-orange       [curious] Coś pomarańczowego.
+katten-rander       [curious] Paski.
+katten-svans        [curious] Długi ogonek.
+katten-tassar       [curious] Białe łapki.
+katten-morrhar      [happy] Wąsiki!
+en-katt             [happy] Kotek!
+noshorningen-gratt  [curious] Coś szarego.
+noshorningen-ben    [curious] Grube nogi.
+kon-svans           [curious] A tu ogonek.
+noshorningen-horn   [happy] Duży róg!
+en-noshorning       [happy] Nosorożec!
+kaninen-brunt       [curious] O, coś brązowego.
+honan-fjadrar       [curious] Białe piórka.
+strutsen-ben        [curious] Długie nogi.
+strutsen-hals       [happy] Długa szyja!
+en-struts           [happy] Struś!
+kalken-brunt        [curious] Coś brązowego.
+kalken-snore        [curious] Sznurek.
+kalken-bradar       [curious] Drewniane deseczki.
+kalken-medar        [happy] Dwie płozy!
+kalken-boj          [happy] O, jakie zakręcone!
+en-kalke            [happy] Sanki!
+
+# Gissa ljudet, gemensamma -> assets/ljud/roster/pl/
+hor-du-1            [curious] Słyszysz?
+hor-du-2            [curious] Słyszysz? Kto to?
+hor-du-3            [curious] Słyszysz? Co to?
+vem-later-sa-1      [curious] Kto tak robi?
+vem-later-sa-2      [curious] Hmm… kto tak robi?
+vad-later-sa-2      [curious] Hmm… co to za dźwięk?
+
+# Gissa ljudet, per sak -> produktion/youtube/shorts/gissa/<tema>/<sak>/pl/{svar,saga}.m4a
+hast-svar           [happy] Konik!
+hast-saga           [playful] Konik robi ihaha!
+anka-svar           [happy] Kaczka!
+anka-saga           [playful] Kaczka robi kwa, kwa!
+orm-svar            [happy] Wąż!
+orm-saga            [playful] Wąż cichutko syczy.
+flodhast-svar       [happy] Hipopotam!
+flodhast-saga       [warm] Hipopotam chrząka grubym głosem.
+bat-svar            [happy] Statek!
+bat-saga            [warm] Statek kołysze się na falach.
+valross-svar        [happy] Mors!
+valross-saga        [warm] Mors sobie pomrukuje.
+
+# Gissa teckningen -> produktion/youtube/shorts/gissa/<tema>/<sak>/pl/{svar,saga}.m4a
+blomma-svar         [happy] Kwiatek!
+blomma-saga         [happy] Żółty kwiatek!
+flygplan-svar       [happy] Samolot!
+flygplan-saga       [playful] Samolot leci wysoko!

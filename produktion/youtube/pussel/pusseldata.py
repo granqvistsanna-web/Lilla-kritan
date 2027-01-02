@@ -409,6 +409,34 @@ NYA += [
          svar=('en-termos', '[happy] En termos!'), levande='skutta', ljud='klunk'),
 ]
 
+# Städer och länder (2027-01-01): tre nya saker, Claudes val. Ryggsäcken godkänd av Sanna 1/1, kepsen och kompassen inte än. Samma rutnät som städmixen
+SL = 'assets/rekvisita/stader-lander-mix/cut/'
+NYA += [
+    # ryggsäcken ersätter glassbilen (Sanna 2027-01-01: "change this Puzzle (ice-cream truck", "soemthing else")
+    dict(namn='ryggsacken', bild=SL + 'ryggsack.png', bg=(200, 226, 238), hojd=0.94, yfast=0.5,
+         snitt=dict(x=(0.40, 0.60), y=(0.36, 0.67), ihop={1: 0, 2: 0, 7: 6, 8: 6}, utan=[(0, 1), (1, 2), (6, 7), (7, 8), (0, 3), (2, 5), (3, 6), (5, 8)]),
+         # 6: fickan nertill  3: det orange till vänster  5: det orange till höger  4: knappen  0: remmarna och handtaget
+         ordning=[(6, 'ryggsacken-blatt', '[curious] Något blått.'), (3, 'ryggsacken-orange', '[curious] Något orange.'),
+                  (5, 'ryggsacken-orange-ocksa', '[curious] Orange här också.'), (4, 'ryggsacken-knapp', '[curious] En gul knapp.'),
+                  (0, 'ryggsacken-remmar', '[happy] Två gröna remmar!')],
+         svar=('en-ryggsack', '[happy] En ryggsäck!'), levande='studsa'),
+    dict(namn='kepsen', bild=SL + 'keps.png', bg=(250, 226, 160), hojd=0.9, yfast=0.5, bredd=0.96,
+         snitt=dict(x=(0.28, 0.52), y=(0.277, 0.604), ihop={1: 0, 2: 0, 6: 3, 8: 7}, utan=[(0, 1), (1, 2), (3, 6), (7, 8), (5, 8)],
+                    agare={(1, 4): 1, (2, 5): 5, (4, 5): 5, (4, 7): 7}),
+         # 3: det röda baktill  4: det röda i mitten  0: knappen  5: stjärnan  7: skärmen
+         ordning=[(3, 'kepsen-rott', '[curious] Något rött.'), (4, 'kepsen-rott-ocksa', '[curious] Rött här också.'),
+                  (0, 'kepsen-knapp', '[curious] En gul knapp.'), (5, 'kepsen-stjarna', '[curious] En gul stjärna.'),
+                  (7, 'kepsen-skarm', '[happy] En blå skärm!')],
+         svar=('en-keps', '[happy] En keps!'), levande='skutta', ljud='pop'),
+    dict(namn='kompassen', bild=SL + 'kompass.png', bg=(250, 224, 196), hojd=0.96, yfast=0.5,
+         snitt=dict(x=(0.40, 0.60), y=(0.275, 0.80), ihop={1: 0, 2: 0, 7: 6, 8: 6}, utan=[(0, 1), (1, 2), (6, 7), (7, 8), (1, 4), (3, 4), (4, 5), (4, 7)]),
+         # 6: det gröna nertill  3, 5: sidorna med var sin prick  0: ringen upptill  4: nålen
+         ordning=[(6, 'kompassen-gront', '[curious] Något grönt.'), (3, 'kompassen-prick', '[curious] En blå prick.'),
+                  (5, 'kompassen-prick-till', '[curious] En blå prick till.'), (0, 'kompassen-ring', '[curious] En liten ring.'),
+                  (4, 'kompassen-pil', '[happy] En röd pil!')],
+         svar=('en-kompass', '[happy] En kompass!'), levande='gunga', ljud='tindra'),
+]
+
 FILMER = {
     'pussel-vanliga': ['applet', 'bilen', 'kaninen', 'kon', 'grisen', 'katten', 'hunden', 'traktorn', 'flygplanet', 'brandbilen', 'baten'],
     'pussel-jul': ['pepparkakan', 'julgranen', 'tomten', 'tomteluvan', 'snoflingan', 'snogubben', 'julklappen', 'groten', 'julskinkan', 'kalken'],
@@ -431,6 +459,7 @@ FILMER = {
     **{f'pussel-resa-{i + 1}': [n] for i, n in enumerate(['hunden', 'katten', 'noshorningen', 'strutsen', 'kalken', 'vanten'])},   # resa-mixen (2026-12-23): ett pussel per film, varvas med Gissa ljudet
     **{f'pussel-stader-{i + 1}': [n] for i, n in enumerate(['kikaren', 'sparkcykeln', 'kameran', 'solglasogonen', 'taxin'])},   # städmixen (2026-12-29), som resa-mixen
     **{f'pussel-stader2-{i + 1}': [n] for i, n in enumerate(['barnvagnen', 'brevladan', 'linbanan', 'rullskridskon', 'termosen'])},   # Städer 2 (2026-12-30)
+    **{f'pussel-lander-{i + 1}': [n] for i, n in enumerate(['ryggsacken', 'kepsen', 'kompassen'])},   # Städer och länder (2027-01-01)
     'pussel-svarare-prov': ['ladugarden-16'],   # prov på de svårare pusslen (2026-12-25)
     'pussel-svarare-prov-12': ['ladugarden-12'],   # samma prov med 12 bitar (2026-12-25)
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)

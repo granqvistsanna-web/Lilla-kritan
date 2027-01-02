@@ -36,7 +36,7 @@ STOPP=dict(
 # fikapausen: plattor/fika-hagen-tider.txt (fika/src/hagen.rs), nivåerna som 110:s
 F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-hagen-tider.txt'))}; l0,l1,l2=(F[f'liv_{i}'] for i in range(3)); svar=lambda i,nr:F[f'fraga_{i}']+L[nr]+.45
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],
-  malin=[m(F['paus'],'25'),m(F['vill'],'26'),m(F['kul'],'27'),m(F['dricker'],'28'),m(F['rit0_0']-.1,'29')]+[m(F[f'{a}_{i}'],str(30+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[m(F['tack'],'39'),m(F['aker'],'40')],
+  malin=[m(F['paus'],'25'),m(F['vill'],'26'),m(F['kul'],'27'),m(F['rit0_0']-.1,'29')]+[m(F[f'{a}_{i}'],str(30+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[m(F['tack'],'39'),m(F['aker'],'40')],
   eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+2.75,'nalle-mums/nalle-mums-1',-13),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (svar(0,'30'),'nalle-ooo/nalle-ooo-1',-13),(l0-.25,'fnys-sot/fnys-sot-2',-12),(F['fakta_0']+L['32']+.2,'nalle-ooo/nalle-ooo-3',-14),
        (svar(1,'33'),'nalle-hmm/nalle-hmm-1',-13),(l1+.05,'prassel-lov/prassel-lov-1',-12),*[(l1+.15+.26*i,'pop/pop-2',-15) for i in range(0,9,2)],          # vartannat äpple som poppar (POPPAR i fika/src/hagen.rs)

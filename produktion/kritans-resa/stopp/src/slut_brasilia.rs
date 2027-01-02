@@ -17,8 +17,9 @@ const T_STOPP: f64 = T_BROMS + 2.5;
 const T_FRAMME: f64 = T_STOPP + 0.1;
 const T_TACK: f64 = T_FRAMME + R56 + 0.6;
 const T_TUT: f64 = T_TACK + R57 + 0.2;
-const K_NARA: f64 = T_TUT + 1.6;
-const T_FIN: f64 = K_NARA + 0.5;
+/// 0,01 s före bildrutan (26,39 s): mitt på rutan (26,400 s) fick nallens tabell helbildens storlek i en ruta
+const K_NARA: f64 = T_TUT + 1.59;
+const T_FIN: f64 = K_NARA + 0.51;
 const T_BRUM: f64 = T_FIN + R58 + 0.1;
 const T_DA: f64 = T_BRUM + 1.9;
 const K_HEL: f64 = T_DA + R59 + 0.6;

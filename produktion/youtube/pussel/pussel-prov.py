@@ -6,7 +6,7 @@ Malins repliker hämtas ur assets/ljud/roster/pussel/<id>.m4a. Saknas en fil bli
 och repliken står som text nederst i bild, så att provet går att titta på innan rösterna är inspelade.
 Kör: python3 produktion/youtube/pussel/pussel-prov.py [filmnamn | pusselnamn ...] [--hd] | --remsa namn ... | --rost   (rost.txt i samma mapp är listan till ElevenLabs)"""
 import os, sys, math, random, subprocess
-from PIL import Image, ImageFilter, ImageDraw, ImageFont
+from PIL import Image, ImageFilter, ImageDraw, ImageFont, ImageOps
 import numpy as np
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..'))
@@ -109,7 +109,9 @@ STADER = [f'pussel-stader-{n}' for n in range(1, 6)]     # städmixen (2026-12-2
 OPPNA.update({f: OPPNA[r] for f, r in zip(STADER, RESA)}); FRAGOR_TAGNA.update({f: FRAGOR_TAGNA[r] for f, r in zip(STADER, RESA)})
 STADER2 = [f'pussel-stader2-{n}' for n in range(1, 6)]   # Städer 2 (2026-12-30), likadant
 OPPNA.update({f: OPPNA[r] for f, r in zip(STADER2, RESA)}); FRAGOR_TAGNA.update({f: FRAGOR_TAGNA[r] for f, r in zip(STADER2, RESA)})
-RESA += FORDON + STADER + STADER2
+LANDER = [f'pussel-lander-{n}' for n in range(1, 4)]     # Städer och länder (2027-01-01), likadant
+OPPNA.update({f: OPPNA[r] for f, r in zip(LANDER, RESA)}); FRAGOR_TAGNA.update({f: FRAGOR_TAGNA[r] for f, r in zip(LANDER, RESA)})
+RESA += FORDON + STADER + STADER2 + LANDER
 SVARARE = ('pussel-svarare-prov', 'pussel-svarare-prov-12')       # prov 2026-12-25: ladan i 16 bitar med fina snitt och det raskare tempot (snabb), mix 9:s inställningar
 # tider (s)
 IN, VISA, LAGG, MELLAN = 0.8, 1.3, 0.8, 0.8      # lugnare: biten visas längre, längre paus mellan bitarna
@@ -315,6 +317,7 @@ def sprite(b, djup):
     return ut, pad
 
 
+SKUGGMARG = px(40)     # luft runt skuggorna (3 × största oskärpan), annars huggs de av med rak kant vid bildens kant
 _sk = {}
 def skugga(sprite_im, lyft):
     lyft = round(lyft, 2)
@@ -324,28 +327,28 @@ def skugga(sprite_im, lyft):
 
 def _skugga(sprite_im, lyft):
     a = sprite_im.getchannel('A').point(lambda v: int(v * (0.32 - 0.12 * lyft)))
-    a = a.filter(ImageFilter.GaussianBlur(S * (4 + 10 * lyft)))
-    s = Image.new('RGBA', sprite_im.size, (70, 50, 35, 0)); s.putalpha(a)
+    a = ImageOps.expand(a, SKUGGMARG).filter(ImageFilter.GaussianBlur(S * (4 + 10 * lyft)))
+    s = Image.new('RGBA', a.size, (70, 50, 35, 0)); s.putalpha(a)
     return s
 
 
 def bricka():
     """Pusselbrickan: en tjock kartongplatta med försänkt ruta."""
-    m, k = px(26), px(20)
+    m, k = px(26), px(20) + SKUGGMARG
     bw, bh = BRADA_W + 2 * m, BRADA_H + 2 * m
-    ut = Image.new('RGBA', (bw + px(40), bh + px(50)))
+    ut = Image.new('RGBA', (bw + px(40) + 2 * SKUGGMARG, bh + px(50) + 2 * SKUGGMARG))
     d = ImageDraw.Draw(ut)
-    sk = Image.new('L', ut.size, 0); ImageDraw.Draw(sk).rounded_rectangle((k, px(34), k + bw, px(34) + bh), px(30), fill=90)
+    sk = Image.new('L', ut.size, 0); ImageDraw.Draw(sk).rounded_rectangle((k, k + px(14), k + bw, k + px(14) + bh), px(30), fill=90)
     sk = sk.filter(ImageFilter.GaussianBlur(14 * S))
     s = Image.new('RGBA', ut.size, (70, 50, 35, 0)); s.putalpha(sk); ut.alpha_composite(s)
-    d.rounded_rectangle((k, px(30), k + bw, px(30) + bh), px(30), fill=(214, 168, 112))        # kanten (sidan)
+    d.rounded_rectangle((k, k + px(10), k + bw, k + px(10) + bh), px(30), fill=(214, 168, 112))        # kanten (sidan)
     d.rounded_rectangle((k, k, k + bw, k + bh), px(30), fill=(236, 198, 146))        # ovansidan
     d.rounded_rectangle((k + m, k + m, k + m + BRADA_W, k + m + BRADA_H), px(10), fill=(196, 150, 98))  # hålet
     # inre skugga i hålet (uppe och vänster)
     hs = Image.new('L', ut.size, 0)
     ImageDraw.Draw(hs).rounded_rectangle((k + m, k + m, k + m + BRADA_W, k + m + BRADA_H), px(10), fill=255)
     inner = Image.new('L', ut.size, 0)
-    ImageDraw.Draw(inner).rounded_rectangle((k + m + px(7), k + m + px(9), k + m + BRADA_W + k, k + m + BRADA_H + k), px(10), fill=255)
+    ImageDraw.Draw(inner).rounded_rectangle((k + m + px(7), k + m + px(9), k + m + BRADA_W + px(20), k + m + BRADA_H + px(20)), px(10), fill=255)
     inner = inner.filter(ImageFilter.GaussianBlur(6 * S))
     skug = np.clip(np.array(hs).astype(int) - np.array(inner).astype(int), 0, 255).astype(np.uint8)
     s2 = Image.new('RGBA', ut.size, (90, 60, 30, 0)); s2.putalpha(Image.fromarray((skug * 0.6).astype(np.uint8)))
@@ -371,10 +374,13 @@ def lagg2(ram, im, x, y, sx=1.0, sy=1.0, vrid=0.0, botten=False):
 
 _saksk = {}
 def sakskugga(sak, lyft):
+    """Sakens skugga, SKUGGMARG större än saken på alla sidor."""
     k = (id(sak), round(lyft, 2))
     if k not in _saksk:
-        a = sak.getchannel('A').point(lambda v: int(v * (0.30 - 0.12 * lyft))).filter(ImageFilter.GaussianBlur(S * (5 + 8 * lyft)))
-        s = Image.new('RGBA', sak.size, (70, 50, 35, 0)); s.putalpha(a); _saksk[k] = s
+        a = Image.new('L', (sak.width + 2 * SKUGGMARG, sak.height + 2 * SKUGGMARG))
+        a.paste(sak.getchannel('A').point(lambda v: int(v * (0.30 - 0.12 * lyft))), (SKUGGMARG, SKUGGMARG))
+        a = a.filter(ImageFilter.GaussianBlur(S * (5 + 8 * lyft)))
+        s = Image.new('RGBA', a.size, (70, 50, 35, 0)); s.putalpha(a); _saksk[k] = s
     return _saksk[k]
 
 
@@ -511,9 +517,10 @@ def musikbadd(fil, langd, ut, mjuk=96):
         w.writeframes((np.clip(bed, -1, 1) * 32767).astype('<i2').tobytes())
 
 
+ORDIGA = {'mjau-gullig-1.m4a', 'mjau-gullig-8.m4a', 'mjau-gullig-3.m4a', 'mjau-gullig-7.m4a'}   # säger "Hej, miau!", "Hej då!", skratt och "tjau" (whisper 2026-12-10, Sanna: "fel ljud med hej"); nya renderingar får ett rent mjau
 def ljudfil(mapp, n=0):
     """Fil nr n (roterar) i assets/ljud/effekter/<mapp>/, relativt repot."""
-    filer = sorted(f for f in os.listdir(os.path.join(REPO, E, mapp)) if f.endswith('.m4a') and f not in PLATSHALLARE)
+    filer = sorted(f for f in os.listdir(os.path.join(REPO, E, mapp)) if f.endswith('.m4a') and f not in PLATSHALLARE and f not in ORDIGA)
     return f'{E}{mapp}/{filer[n % len(filer)]}'
 
 
@@ -736,7 +743,7 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
                 bx_ = sx0 + (W / 2 - sx0) * lyft + dx
                 by_ = sy0 + (yfit - sy0) * lyft
                 gnistor(ram, MITT[0], MITT[1], BRADA_W * 0.5 + 10 * S, BRADA_H * 0.5 + 10 * S, tt - liv_t - 0.12, 18, seed=k)   # bakom saken
-                lagg2(ram, sakskugga(sak, lyft), bx_ + S * (8 + 14 * lyft), by_ + S * (6 + 10 * lyft), sx * g, g, 0, botten=True)
+                lagg2(ram, sakskugga(sak, lyft), bx_ + S * (8 + 14 * lyft), by_ + S * (6 + 10 * lyft) + SKUGGMARG * g, sx * g, g, 0, botten=True)
                 lagg2(ram, bild, bx_, by_ + dy * g, sx * g, sy * g, vr, botten=True)
                 ext.ovanpa(ram, tt - liv_t, bx_, by_ + dy * g, sak.width * sx * g, sak.height * sy * g)
             else:

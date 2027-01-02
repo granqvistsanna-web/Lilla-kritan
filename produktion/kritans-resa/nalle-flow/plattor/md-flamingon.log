@@ -5,15 +5,15 @@ rendering 1066 frames
 stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
-frames 107/1066 (10%) 2.6s
-frames 214/1066 (20%) 3.4s
+frames 107/1066 (10%) 2.4s
+frames 214/1066 (20%) 3.2s
 frames 320/1066 (30%) 3.9s
-frames 427/1066 (40%) 4.7s
-frames 533/1066 (50%) 5.7s
-frames 640/1066 (60%) 6.7s
-frames 747/1066 (70%) 7.2s
-frames 853/1066 (80%) 8.0s
-frames 960/1066 (90%) 9.2s
-frames 1066/1066 (100%) 10.0s
-wrote film/mada-flamingon-snabb.mp4 in 10.9s
-film/mada-flamingon-snabb.mp4 frames 0..1066 (0.00s..35.53s) 960x540 in 10.9s
+frames 427/1066 (40%) 4.8s
+frames 533/1066 (50%) 5.8s
+frames 640/1066 (60%) 7.3s
+frames 747/1066 (70%) 8.3s
+frames 853/1066 (80%) 10.9s
+frames 960/1066 (90%) 12.5s
+frames 1066/1066 (100%) 14.3s
+wrote film/mada-flamingon.mp4 in 17.0s
+film/mada-flamingon.mp4 frames 0..1066 (0.00s..35.53s) 1920x1080 in 17.0s

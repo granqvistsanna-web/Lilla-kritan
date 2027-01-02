@@ -47,3 +47,40 @@ vanten-prickar      [curious] Białe kropki.
 vanten-kant         [curious] Biały brzeżek.
 vanten-tumme        [happy] Jest kciuk!
 en-vante            [happy] Rękawiczka!
+
+# Autobusem w świat (polska resa-mixen), 2027-01-01: hunden, katten, noshörningen, strutsen, kälken, take 1 (resa-julia-1.mp3). Godkänt av Sanna samma dag.
+jul-oppna-2         [happy] Jeszcze jedne puzzle? … Tak!
+jul-oppna-4         [happy] Układamy następne? … Tak!
+jul-oppna-5         [happy] Ojej, kolejne puzzle!
+jul-oppna-8         [happy] Ułożymy jeszcze jedne? … Tak!
+vad-blir-det-4      [curious] Zgadniesz, co to?
+vad-blir-det-5      [curious] Hmm… co to takiego?
+vad-blir-det-6      [curious] Ciekawe, co to będzie?
+hunden-brunt        [curious] Coś brązowego.
+hunden-svans        [curious] Ogonek.
+hunden-tass         [curious] Łapka.
+hunden-ora          [curious] Długie uszko.
+hunden-tunga        [happy] Różowy języczek!
+en-hund             [happy] Piesek!
+katten-orange       [curious] Coś pomarańczowego.
+katten-rander       [curious] Paski.
+katten-svans        [curious] Długi ogonek.
+katten-tassar       [curious] Białe łapki.
+katten-morrhar      [happy] Wąsiki!
+en-katt             [happy] Kotek!
+noshorningen-gratt  [curious] Coś szarego.
+noshorningen-ben    [curious] Grube nogi.
+kon-svans           [curious] A tu ogonek.
+noshorningen-horn   [happy] Duży róg!
+en-noshorning       [happy] Nosorożec!
+kaninen-brunt       [curious] O, coś brązowego.
+honan-fjadrar       [curious] Białe piórka.
+strutsen-ben        [curious] Długie nogi.
+strutsen-hals       [happy] Długa szyja!
+en-struts           [happy] Struś!
+kalken-brunt        [curious] Coś brązowego.
+kalken-snore        [curious] Sznurek.
+kalken-bradar       [curious] Drewniane deseczki.
+kalken-medar        [happy] Dwie płozy!
+kalken-boj          [happy] O, jakie zakręcone!
+en-kalke            [happy] Sanki!

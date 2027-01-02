@@ -124,7 +124,7 @@ Inga djur syns här.
 | bussen stannar, nallen vänder sig mot oss | 25 *Nu tar bussen en paus.* | bussen tystnar |
 | | 26 *Vill du fika och lära dig mer om hagen, nallen?* | |
 | nallen blir glad | 27 *Ja, vad kul!* | före Malin: `nalle-glad-1` |
-| **nallen dricker ur den gula muggen**, klunken först | 0,6 s in: 28 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` |
+| **nallen dricker ur den gula muggen**, klunken först | – (ingen replik om mjölken, Sanna 30/12; rad 28 finns inspelad men sägs inte sedan 2/1) | `slurp-5`, `nalle-mums-1` |
 | muggen är borta. Rullgardinen ner, kritan ritar en maskros | 29 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` |
 | kritan väntar helt i bild, gisspaus 3 s | 30 *Hm … vad blir det?* | |
 | maskrosen fylls i | 31 *En maskros!* | `pling`, `pop`, `nalle-ah-1` |

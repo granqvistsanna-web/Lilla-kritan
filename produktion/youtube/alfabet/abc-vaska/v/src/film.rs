@@ -228,13 +228,6 @@ impl V {
             <g transform={format!("translate({vx:.2} {vy:.2}) scale({k})")}>{hel("vagn-stang", 757., 300., format!("rotate({STANG} 757 284)"))}{hel("vagn-lada", -20., 779., String::new())}{a}{b}</g></g>)
     }
 
-    /// det som är packat syns över framkanten när väskan är öppen och ses från sidan. Det sjunker undan när locket går igen
-    fn packat<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Vec<Svgr<'a>> {
-        let k = self.lock(m, t); if k < 0.55 { return vec![]; } let ner = 120. * (1. - k) / 0.45; let x = self.vaskan_x(m, t); let g5 = m.t0("g5");
-        [(0, "1i", UPP_G5[0][0], -205., 175., -8.), (1, "2i", 1.5, -65., 125., 7.), (3, "4i", 2.7, 70., 135., 0.), (4, "5i", DRUV_G5[0], 200., 112., 8.)].into_iter().filter(|&(_, in_, ut, ..)| t >= m.t0(in_) && t < g5 + ut)
-            .map(|(i, _, _, dx, b, v)| sakbild(ctx, &m.f.ting[i], x + dx, 742. + ner, b, v, [1., 1.])).collect()
-    }
-
     fn skamt(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> {
         let v = slinga(id).map_or(0., |(i, _)| m.f.ting[i - 1].v);
         let (x, fp, sak): Alg = match id {
@@ -360,7 +353,7 @@ impl Bokstav for V {
     }
 
     fn hemma<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, id: &str, s: f64) -> Lager<'a> {
-        let mut l = Lager { i_vaskan: self.packat(m, ctx, t), ..Lager::default() };
+        let mut l = Lager::default();
         match id {
             // knappen flyger ut till höger
             "2x" => { let u = (s - PLOPP) / 0.95; if (0. ..1.).contains(&u) { let [x, y] = kurva([HEMMA, 740.], [2080., 260.], u, 90.); l.fram.push(bild(ctx, "knapp.png", [160., 160.], x, y, 100., 420. * u, [1., 1.], 1.)); } }
@@ -400,7 +393,7 @@ impl Bokstav for V {
 
     fn ute_bak<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> { angen(ctx, t, if t < m.t0("g7") - 1e-4 { 0. } else { B0 }) }
     fn ute<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, id: &str, s: f64) -> Lager<'a> {
-        let mut l = Lager { i_vaskan: self.packat(m, ctx, t), ..Lager::default() };
+        let mut l = Lager::default();
         if t >= m.t0("g7") - 1e-4 { l.bak.push(tradet(m, ctx, t, B0 + 420.)); let gar = id == "g7"; let x = if gar { tag_x(s) } else { B0 + 1330. }; l.mellan.push(self.tag(m, ctx, x - 588., (x - B0) / 600., if gar { stund(s, 0.2, 4.2, 0.3) } else { 0. })); l.fram.extend(tuvor(ctx, t, B0)); return l; }
         l.bak.push(tradet(m, ctx, t, 330.));
         // äpplena: i gräset, i luften och i vagnen

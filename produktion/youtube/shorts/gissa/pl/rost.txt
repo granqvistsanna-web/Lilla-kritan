@@ -21,3 +21,25 @@ arstider/pulka/svar  [happy] Sanki!
 arstider/pulka/saga  [playful] Sanki jadą po śniegu!
 arstider/snogubbe/svar  [happy] Bałwanek!
 arstider/snogubbe/saga  [playful] Bałwanek skacze w śniegu!
+roster/hor-du-1  [curious] Słyszysz?
+roster/hor-du-2  [curious] Słyszysz? Kto to?
+roster/hor-du-3  [curious] Słyszysz? Co to?
+roster/vem-later-sa-1  [curious] Kto tak robi?
+roster/vem-later-sa-2  [curious] Hmm… kto tak robi?
+roster/vad-later-sa-2  [curious] Hmm… co to za dźwięk?
+bondgarden/hast/svar  [happy] Konik!
+bondgarden/hast/saga  [playful] Konik robi ihaha!
+bondgarden/anka/svar  [happy] Kaczka!
+bondgarden/anka/saga  [playful] Kaczka robi kwa, kwa!
+savannen/orm/svar  [happy] Wąż!
+savannen/orm/saga  [playful] Wąż cichutko syczy.
+savannen/flodhast/svar  [happy] Hipopotam!
+savannen/flodhast/saga  [warm] Hipopotam chrząka grubym głosem.
+fordon/bat/svar  [happy] Statek!
+fordon/bat/saga  [warm] Statek kołysze się na falach.
+savannen/valross/svar  [happy] Mors!
+savannen/valross/saga  [warm] Mors sobie pomrukuje.
+arstider/blomma/svar  [happy] Kwiatek!
+arstider/blomma/saga  [happy] Żółty kwiatek!
+fordon/flygplan/svar  [happy] Samolot!
+fordon/flygplan/saga  [playful] Samolot leci wysoko!

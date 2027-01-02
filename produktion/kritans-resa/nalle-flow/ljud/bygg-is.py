@@ -29,7 +29,7 @@ F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-is-tider.txt'))}
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),
   malin=[(F['paus'],'17a-bussen-tar-paus'),(F['vill'],'17b-vill-du-fika'),(F['kul'],'17c-ja-vad-kul'),(F['rit0_0']-.1,'17-kritan-ritar'),(F['fraga_0'],'18-vad-blir-det'),(F['namn_0'],'19-en-snoflinga'),(F['fakta_0'],'20-snon-ar-kall'),
          (F['fraga_1'],'21-vad-blir-det-nu'),(F['namn_1'],'22-ett-isberg'),(F['fakta_1'],'23-isberget-ar-stort'),(F['fraga_2'],'24-och-vad-blir-det-nu'),(F['namn_2'],'25-ett-isflak'),(F['fakta_2'],'26-har-vilar-salen'),
-         (F['dricker'],'26b-nallen-dricker-varm-mjolk',2),(F['tack'],'27a-tack-kritan'),(F['aker'],'27-nu-aker-vi-4')],
+         (F['tack'],'27a-tack-kritan'),(F['aker'],'27-nu-aker-vi-4')],
   eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (F['liv_0']+.15,'huttra/huttra-1',-13),(F['liv_1']+.3,'glimt/glimt-1',-7),(F['pop_2']+.05,'blubb/blubb-1',-2),(F['liv_2']-.05,'plask/plask-1',-14),(F['liv_2']+1.1,'landa-mjuk/landa-mjuk-1',-10),(F['liv_2']+1.2,'blubb/blubb-2',-6),(F['klunk'],'slurp/slurp-5',-14)]
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))]+[(F['pop_0']+.05,'glimt/glimt-1',-7)])

@@ -126,7 +126,7 @@ Krokodilen har alltid stängd mun och inga tänder. Den är sömnig, aldrig smyg
 | bussen stannar, **en orange motorbåt åker förbi på floden** (nämns inte), nallen vänder sig mot oss | 26 *Nu tar bussen en paus.* | bussen tystnar, `bat-forbi-1` svagt |
 | | 27 *Vill du fika och lära dig mer om floden, nallen?* | |
 | nallen blir glad och svarar | 28 *Ja, vad kul!* | `nalle-glad-1` |
-| nallen dricker ur den gula muggen | 28b *Mm! Nallen dricker varm mjölk.* | `slurp-5` |
+| nallen dricker ur den gula muggen | – (ingen replik om mjölken, Sanna 30/12; rad 28b finns inspelad men sägs inte sedan 2/1) | `slurp-5` |
 | **korallröd rullgardin**, kritan ritar lerpölen | 29 *Kritan ritar …* | `prassel-tyg`, `krita-ritar` |
 | kritan väntar, gisspaus 3 s | 30 *Hm … vad blir det?* | |
 | leran fylls i | 31 *Lera!* | `pling`, `pop` |

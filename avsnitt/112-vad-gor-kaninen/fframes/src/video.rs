@@ -270,7 +270,7 @@ fn stationen<'a>(ctx: C<'_, 'a, '_>, st: usize, t: f64, kan: Option<(usize, &Fig
 /// Sängen, med kaninen nedbäddad: kudden bär huvudet (dess framkant ligger framför kinden), kroppen sjunker ner bakom madrassens framkant, och
 /// täcket är en mjuk form som följer kroppen från axlarna till fotändan och hänger ner över sängkanten.
 fn sangen<'a>(ctx: C<'_, 'a, '_>, l: &mut Vec<S<'a>>, s: f64, kan: Option<(&Fig, kanel::Ny)>, k: Tz, utan: &dyn Fn(usize) -> S<'a>) {
-    let sang = vid([636., 653.], [0., MARK], 0., SS);
+    let sang = vid([636., 653.], [0., SANGFOT], 0., SS);
     l.push(sak(ctx, "sangen.png", sang, SS, k));
     let (tryck, ner) = (e(s, 6.3, 7.1), kan.map_or(0., |q| q.0.ligg / LIGG));
     let kudde = mul(mul(mul(fl(-272., MADRASS + 62.), vr(mix(-6., -9., tryck))), sk(0.56 + 0.02 * tryck, 0.44 - 0.03 * tryck)), fl(-414., -629.));
@@ -421,7 +421,7 @@ impl Filmen {
 }
 
 /// märkenas bilder: ordets tydligaste ögonblick (rad, s in, mitten x och y i stationens px, zoom), i samma ordning som film::ORD
-const MARKEN: [(&str, f64, f64, f64, f64); 9] = [("04", 1., 20., 565., 1.45), ("08", 1.3, 60., 565., 1.5), ("15", 0.6, 100., 560., 1.4), ("19", 0.9, 110., 540., 1.4), ("22", 0.6, -400., 565., 1.5), ("29", 0.7, 20., 565., 1.45), ("33", 0.8, -150., 565., 1.5), ("40", 0.6, 235., 540., 1.5), ("45", 1., 20., 390., 1.35)];
+const MARKEN: [(&str, f64, f64, f64, f64); 9] = [("04", 1., 20., 565., 1.45), ("08", 1.3, 60., 565., 1.5), ("15", 0.6, 100., 560., 1.4), ("19", 0.9, 110., 540., 1.4), ("22", 0.6, -400., 565., 1.5), ("29", 0.7, 20., 565., 1.45), ("33", 0.8, -150., 565., 1.5), ("40", 0.6, 235., 540., 1.5), ("45", 1., 20., 475., 1.35)];
 
 impl Video for Filmen {
     const FPS: usize = FPS;
@@ -485,11 +485,14 @@ fn vaggen<'a>(c: C<'_, 'a, '_>, [cx, cy, z]: [f64; 3]) -> (S<'a>, S<'a>) {
 fn skuggorna<'a>(t: f64, [cx, _, z]: [f64; 3]) -> S<'a> {
     let (q, i) = film::kanin(t);
     let nara = |fot: f64| (1. - (MARK - fot).max(0.) / 140.).clamp(0., 1.);
-    let mut l: Vec<P3> = vec![(OX[0] + HX, 185., 1.), (OX[1] - 314., 150., 1.), (OX[2] + TX, 275., 1.), (OX[4], 480., 1.), (OX[5], 550., 1.)];
+    let mut l: Vec<P3> = vec![(OX[0] + HX, 185., 1.), (OX[1] - 314., 150., 1.), (OX[2] + TX, 275., 1.), (OX[4], 480., 1.)];
     if !matches!(film::DELAR[i].2, Del::Klipp(9)) { let a = nara(q.y) * (1. - e(q.x, OX[2] + TX - 420., OX[2] + TX - 330.) * (1. - e(q.x, OX[2] + 900., OX[2] + 901.))); l.push((q.x, 165. * (0.6 + 0.4 * a), a)); }
     let p = q.nalle.map_or_else(|| { let (p, _) = r::nallen(&r::fig(6, 0., t), 0.); [OX[3] + p[0], p[1]] }, |n| n.0);
     let a = nara(p[1] + 0.5 * 777. * NS * K); l.push((p[0], 95. * (0.6 + 0.4 * a), a));
-    svgr!(<g opacity="0.15">{l.into_iter().filter(|p| p.2 > 0. && (p.0 - cx).abs() < 960. / z + p.1).map(|(x, rx, a)| svgr!(<ellipse cx={f1(x)} cy={if x > OX[4] - 700. && x < OX[4] + 700. { MARK + 3. } else { MARK - 3. }} rx={f1(rx)} ry={f1((rx * 0.11).clamp(10., 26.))} fill="#2E2150" opacity={format!("{a:.3}")} />)).collect::<Vec<_>>()}</g>)
+    // sängens: en mjuk under hela sängen, och en liten där varje ben står (två fram, två bak)
+    let sang: Vec<S<'a>> = if (OX[5] - cx).abs() > 960. / z + 620. { vec![] } else { [(0., -26., 560., 50.), (-522., 1., 76., 14.), (525., 1., 76., 14.), (-440., -47., 64., 12.), (440., -47., 64., 12.)].iter()
+        .map(|(x, y, rx, ry)| svgr!(<ellipse cx={f1(OX[5] + x)} cy={f1(SANGFOT + y)} rx={f1(*rx)} ry={f1(*ry)} fill="url(#sangskugga)" />)).collect() };
+    svgr!(<g><radialGradient id="sangskugga"><stop offset="0" stop-color="#2E2150" stop-opacity="0.3" /><stop offset="0.55" stop-color="#2E2150" stop-opacity="0.14" /><stop offset="1" stop-color="#2E2150" stop-opacity="0" /></radialGradient>{sang}<g opacity="0.15">{l.into_iter().filter(|p| p.2 > 0. && (p.0 - cx).abs() < 960. / z + p.1).map(|(x, rx, a)| svgr!(<ellipse cx={f1(x)} cy={if x > OX[4] - 700. && x < OX[4] + 700. { MARK + 3. } else { MARK - 3. }} rx={f1(rx)} ry={f1((rx * 0.11).clamp(10., 26.))} fill="#2E2150" opacity={format!("{a:.3}")} />)).collect::<Vec<_>>()}</g></g>)
 }
 
 // ---- ljuset och titeln (2026-12-30) ----
@@ -505,7 +508,7 @@ fn ljuset<'a>([_, cy, z]: [f64; 3]) -> S<'a> {
 fn natten<'a>(t: f64, [cx, cy, z]: [f64; 3]) -> S<'a> {
     let n = film::natt(t);
     if n <= 0. { return Svgr::empty(); }
-    let (x, y) = ((OX[5] - 90. - cx) * z + 960., (MARK - 330. - cy) * z + 540.);
+    let (x, y) = ((OX[5] - 90. - cx) * z + 960., (SANGFOT - 330. - cy) * z + 540.);
     svgr!(<g><radialGradient id="natt" gradientUnits="userSpaceOnUse" cx={f1(x)} cy={f1(y)} r={f1(1050. * z)}><stop offset="0" stop-color="#F6EEF4" /><stop offset="0.4" stop-color="#C3BCE4" /><stop offset="1" stop-color="#7A74B6" /></radialGradient>
         <rect width="1920" height="1080" fill="url(#natt)" opacity={format!("{n:.3}")} style="mix-blend-mode:multiply" /></g>)
 }

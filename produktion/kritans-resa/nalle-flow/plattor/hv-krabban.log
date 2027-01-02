@@ -4,15 +4,15 @@ stoppet före: djurets högerkant i fönstret vid start -1351 (ska vara < 0)
 rendering 967 frames
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
 WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
-frames 97/967 (10%) 6.6s
-frames 194/967 (20%) 8.1s
-frames 291/967 (30%) 9.6s
-frames 387/967 (40%) 11.4s
-frames 484/967 (50%) 14.2s
-frames 581/967 (60%) 16.8s
-frames 677/967 (70%) 18.5s
-frames 774/967 (80%) 19.8s
-frames 871/967 (90%) 21.2s
-frames 967/967 (100%) 24.1s
-wrote film/hav-krabban-snabb.mp4 in 25.9s
-film/hav-krabban-snabb.mp4 frames 0..967 (0.00s..32.23s) 960x540 in 25.9s
+frames 97/967 (10%) 2.2s
+frames 194/967 (20%) 3.3s
+frames 291/967 (30%) 4.5s
+frames 387/967 (40%) 5.8s
+frames 484/967 (50%) 7.1s
+frames 581/967 (60%) 8.8s
+frames 677/967 (70%) 10.2s
+frames 774/967 (80%) 12.5s
+frames 871/967 (90%) 14.5s
+frames 967/967 (100%) 15.6s
+wrote film/hav-krabban.mp4 in 18.7s
+film/hav-krabban.mp4 frames 0..967 (0.00s..32.23s) 1920x1080 in 18.7s

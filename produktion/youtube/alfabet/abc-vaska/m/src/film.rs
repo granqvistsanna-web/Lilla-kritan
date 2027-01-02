@@ -193,13 +193,6 @@ fn cykel_x(s: f64) -> (f64, f64) {
     for d in DUNK { let k = e(s, d - 0.55, d) * (1. - e(s, d + 0.12, d + 0.75)); x += (CYK_VID - HEMMA - CYK_DX) * k; v += 13. * puls(s, d - 0.12, d + 0.5); }
     (x, v)
 }
-/// topparna av det som redan ligger i väskan sticker upp över kanten. i: 0 mackan, 1 moroten, 2 melonen, 3 muggen. ner: px nedåt
-fn topp<'a>(ctx: &FFramesContext<'a, '_>, i: usize, vx: f64, ner: f64) -> Svgr<'a> {
-    let y = 712. + ner;
-    match i { 0 => bild(ctx, "macka.png", [560., 393.], vx - 190., y + 74., 190., -5., [1., 1.], 1.), 1 => bild(ctx, "morot.png", [620., 223.], vx - 60., y + 48., 210., 158., [1., 1.], 1.),
-        2 => bild(ctx, "melon.png", [700., 415.], vx + 70., y + 74., 235., 3., [1., 1.], 1.), _ => bild(ctx, "mugg.png", [520., 426.], vx + 225., y + 56., 122., 5., [1., 1.], 1.) }
-}
-fn i_vaskan<'a>(sak: Vec<Svgr<'a>>) -> Svgr<'a> { svgr!(<g><clipPath id="kanten"><rect x="-1000" y="0" width="40000" height="800" /></clipPath><g clip-path="url(#kanten)">{sak}</g></g>) }
 
 // ---- mackan i luften ----
 const HORNET: [f64; 2] = [195., 180.];    // märkets hörn i bild (motorns HORN)
@@ -458,9 +451,8 @@ impl Bokstav for M_ {
 
     fn hemma<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, id: &str, s: f64) -> Lager<'a> {
         let mut l = Lager::default();
-        // det som redan ligger i väskan syns över kanten, och trycks ner när locket stängs
-        let ner = 110. * e(t - m.t0("f2"), 1.4, 1.65);
-        if ner < 109. { l.i_vaskan.push(i_vaskan([1usize, 0, 2, 3].into_iter().filter(|&i| t >= m.t0(["1i", "2i", "4i", "5i"][i])).map(|i| { let u = t - m.t0("4i"); topp(ctx, i, VX, ner - 40. * bage(u - LYFT_M, 0.05, 0.5) - if i == 2 { 235. * bage(u, 0.1, LYFT_M) } else { 0. }) }).collect())); }
+        // från sidan ser väskan tom ut (Sanna 2027-01-02). Bara melonen syns, när den hoppar upp bakom framväggen och ner igen
+        let u = t - m.t0("4i"); if (0.1..LYFT_M).contains(&u) { l.i_vaskan.push(bild(ctx, "melon.png", [700., 415.], VX + 70., 896. - 345. * bage(u, 0.1, LYFT_M), 235., 3., [1., 1.], 1.)); }
         match id {
             "1x" => {
                 let hand = |k: f64| { let x = if s < 1.6 { springer(s, UTE_H, HEMMA, 1.6, 0.4, None, t).0 } else { HEMMA }; [HANDEN[0] + x - HEMMA, HANDEN[1] - k + FANGAR.iter().map(|a| 6. * puls(s, a - 0.03, a + 0.3)).sum::<f64>()] };
@@ -535,8 +527,6 @@ impl Bokstav for M_ {
                 let [x, y] = kurva([C0 + 130., MARK - 60.], [C0 + px, fot - h / 2.], u, [790., 1250., 760.][i]); let y = y - if i < 2 { 62. * hopp(i as f64) } else { 0. };
                 let sak = sakbild(ctx, tg, x, y + 0.06 * h * d, b, [10., -10., 6.][i] * (PI * u).sin() + if i < 2 { 7. * hopp(i as f64) } else { 0. }, [sk * (1. + 0.08 * d), sk * (1. - 0.12 * d)]);
                 if u < 0.12 { l.i_vaskan.push(sak); } else if u < 1. { l.fram.push(sak); } else { l.mellan.push(m.skugga(C0 + px, fot - 3., b * 0.42, 9., 0.15)); l.mellan.push(sak); } }
-            // de som väntar på sin tur sticker upp över kanten
-            if g7 > 0.25 { let ner = 110. * (1. - e(g7, 0.25, 0.45)); l.i_vaskan.insert(0, i_vaskan([2usize, 1, 0, 3].into_iter().filter(|&i| g7 < UPP[i]).map(|i| topp(ctx, i, C0 + 130., ner)).collect())); }
             let a = (g7 - UPP[3]) / 0.9;
             if (0. ..1.).contains(&a) { let tg = &m.f.ting[4]; let mal = [tg.hand[0] - HEMMA + C0 + AX, tg.hand[1]]; let [x, y] = kurva([C0 + 130., MARK - 105.], mal, a, 230.);
                 let sak = bild(ctx, "mugg-mjolk.png", [520., 426.], x, y, MB, tg.v * a - 16. * (PI * a).sin(), [0.85 + 0.15 * a; 2], 1.); if a < 0.3 { l.i_vaskan.push(sak); } else { l.fram.push(sak); } }
