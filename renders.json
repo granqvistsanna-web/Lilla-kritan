@@ -1,14 +1,6 @@
 {
- "at": 1798871616,
+ "at": 1798871653,
  "jobb": [
-  {
-   "text": "jmfalla.sh",
-   "vad": "render",
-   "koad": 1798841836,
-   "start": 1798841836,
-   "slut": 1798842051,
-   "kod": 0
-  },
   {
    "text": "avsnitt/131-bussen-till-brasilia/film",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "tabort.py",
    "vad": "render",
    "koad": 1798871614,
-   "start": 1798871614
+   "start": 1798871614,
+   "slut": 1798871653,
+   "kod": 1
   }
  ]
 }
