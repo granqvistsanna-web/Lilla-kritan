@@ -1,5 +1,5 @@
 {
- "at": 1798875138,
+ "at": 1798875148,
  "jobb": [
   {
    "text": "koll.py",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
-   "koad": 1798875131
+   "koad": 1798875131,
+   "start": 1798875147
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/karta-australien.mp4",
