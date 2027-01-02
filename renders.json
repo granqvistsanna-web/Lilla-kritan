@@ -1,5 +1,5 @@
 {
- "at": 1798879916,
+ "at": 1798879934,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-",
@@ -7,14 +7,6 @@
    "koad": 1798878921,
    "start": 1798878967,
    "slut": 1798879409,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/karta-australien.mp4",
-   "vad": "render",
-   "koad": 1798878946,
-   "start": 1798879142,
-   "slut": 1798879157,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/stader-mix/kallor/spelen-forhandsvisning.mp4",
    "vad": "förhandsvideo",
    "koad": 1798879780,
-   "start": 1798879915
+   "start": 1798879915,
+   "slut": 1798879934,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
