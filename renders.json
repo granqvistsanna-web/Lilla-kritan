@@ -1,14 +1,6 @@
 {
- "at": 1798893335,
+ "at": 1798893385,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/",
-   "vad": "render",
-   "koad": 1798880818,
-   "start": 1798880818,
-   "slut": 1798880902,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/p/film/abc-vaska-p-rost-snabb-4.mp4",
    "vad": "förhandsvideo",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798893333,
-   "start": 1798893333
+   "start": 1798893333,
+   "slut": 1798893385,
+   "kod": 0
   }
  ]
 }
