@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 107 The Bus to the Jungle
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-107-en.mp4` (färdig 2026-12-29, 4:52). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-en.png`, miniatyrtext: "Bus to the / Jungle / Learn Words". Inte uppladdad.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-107-en.mp4` (färdig 2026-12-29, 4:52). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-en.png`, miniatyrtext: "Bus to the / Jungle / Learn Words". Uppladdad 2027-01-02 och schemalagd 2027-02-05 kl. 09:00 (Claudes förslag på dag): https://youtu.be/MP2a74lUAWY.
 
 Skriven av Claude 2026-12-29 ur `en/rost.txt` och den svenska texten, efter 106. **Titeln och texten är inte sedda av Sanna än.** Ingen sång, så texten kallar den aldrig en sång.
 

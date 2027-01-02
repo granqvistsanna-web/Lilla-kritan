@@ -1,0 +1,29 @@
+# Uppladdning 2 januari 2027
+
+Sanna 2/1: *"Upload both"*, på frågan om 091 på svenska och 107 på engelska skulle laddas upp och schemaläggas. Båda korten (`091-ny`, `107-en`) godkändes på feedbacksidan efter uppladdningen 31/12.
+
+Publiceringsdagarna är Claudes förslag på lediga dagar, inte Sannas val. Titlarna och texterna är skrivna av Claude och inte sedda av Sanna (`youtube.md`). Båda är schemalagda, inget är offentligt. Titel, text, miniatyr, gjort för barn, spellistor, datum och tid är lästa tillbaka i Studio.
+
+| Kanal | Video | Fil | Länk | Publiceras | Spellistor |
+|---|---|---|---|---|---|
+| Lilla Kritan | 091 Hunden bygger en lekplats | `avsnitt-091.mp4` (slutfilmen 27/12, 4:27) | https://youtu.be/VsFhG03Kyaw | 2027-01-05 12:00 | Lilla Kritan – alla avsnitt |
+| Tiny Crayon TV | 107 The Bus to the Jungle | `avsnitt-107-en.mp4` (29/12, 4:52) | https://youtu.be/MP2a74lUAWY | 2027-02-05 09:00 | All episodes, Cars, buses and boats |
+
+- **5 januari kl. 12** var den enda dagen utan film kl. 12 på Lilla Kritan mellan 23 december och 24 januari. Engelska 091 går ut 22 januari, tyska 6 februari och polska 18 mars.
+- **5 februari kl. 09** följer varannan dag-takten på Tiny Crayon TV efter 3 februari. Svenska 107 går ut 26 januari.
+- Ingen av dem har undertexter (ingen `.srt` finns).
+- Kortet `107-en` säger att ingen människa har lyssnat på den engelska rösten.
+- Paketen byggdes med `uppladdning-2027-01-02/gor.py`; `lk.js` är samma som 31/12.
+
+## Godkänt men inte uppladdat, och varför
+
+| Video | Orsak |
+|---|---|
+| 092 på svenska och engelska | Miniatyren ligger under Att granska, engelsk miniatyr saknas |
+| 134 Bussen till London | Miniatyr saknas |
+| 123 Bussen till Madagaskar | Miniatyr och svensk text saknas |
+| 125 Älgen dukar till fika | Miniatyr och text saknas |
+| 120 Bussen till havet | Miniatyr och text saknas; kortet visar en förhandsvisning |
+| Dinoland 2, 4, 5, 6 | 2 saknar miniatyr; inga datum; Dinoland 1 går ut 8 januari och 3 ligger under Att granska |
+| ABC väska A, S, T, K, F, G, H | Serien har ingen startdag, nio bokstäver ligger under Att granska |
+| 128, 130, ABC T/X/Ä, 098 på tyska och polska | Miniatyrerna väntar på Sannas ja |
