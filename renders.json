@@ -1,14 +1,6 @@
 {
- "at": 1798901022,
+ "at": 1798901060,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798893426,
-   "start": 1798893427,
-   "slut": 1798893469,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc--recept-3/abc--recept-3.mp4",
    "vad": "förhandsvideo",
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798899917,
-   "start": 1798899918
+   "start": 1798899918,
+   "slut": 1798901058,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
