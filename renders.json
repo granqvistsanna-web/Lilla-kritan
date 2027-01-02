@@ -1,5 +1,5 @@
 {
- "at": 1798877641,
+ "at": 1798877661,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -7,14 +7,6 @@
    "koad": 1798875491,
    "start": 1798876081,
    "slut": 1798876685,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "render",
-   "koad": 1798875735,
-   "start": 1798876653,
-   "slut": 1798876675,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/stader-mix/kallor/spelen-forhandsvisning.mp4",
    "vad": "förhandsvideo",
    "koad": 1798877324,
-   "start": 1798877641
+   "start": 1798877641,
+   "slut": 1798877661,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
