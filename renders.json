@@ -1,5 +1,5 @@
 {
- "at": 1798872286,
+ "at": 1798872299,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-mada.sh",
@@ -130,7 +130,8 @@
   {
    "text": "koll.py",
    "vad": "render",
-   "koad": 1798872284
+   "koad": 1798872284,
+   "start": 1798872299
   }
  ]
 }
