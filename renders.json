@@ -1,14 +1,6 @@
 {
- "at": 1798876705,
+ "at": 1798876745,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798875091,
-   "start": 1798875091,
-   "slut": 1798875295,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film",
    "vad": "render",
    "koad": 1798875776,
-   "start": 1798876680
+   "start": 1798876680,
+   "slut": 1798876743,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta",
