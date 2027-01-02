@@ -27265,11 +27265,11 @@
   "name": "ABC väska H"
  },
  "ABC-n4": {
-  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/ABC-n4-0102-1013.mp4",
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/ABC-n4-0102-1614.mp4",
   "duration": 303.6,
-  "rendered": "2027-01-02 10:13 (rättat 29/12: klöven håller i sakens kant, armen går inte igenom. Nytt 2/1: hela filmen är omrenderad med det slutliga greppet, samma som i de andra bokstäverna (klöven ligger på saken, lite längre ut mot kanten). Skillnaden är liten. Titta vid 0:35–0:38 (nappen) och 1:28–1:30 (näsduken). Ljudet är som förut.)",
-  "file": "produktion/youtube/alfabet/abc-vaska/n/film/abc-vaska-n-rost-snabb-2.mp4",
-  "status": "klar",
+  "rendered": "2027-01-02 16:14 (Nytt 2/1 kväll: filten ligger rätt på den sovande älgen. Den går från bröstet, följer kroppen och faller ner över madrassen. Huvudet, mössan och hornen är fria, och klövarna sticker ut. Titta vid 4:41–4:45 (filten dras upp) och 4:57–5:03 (älgen sover). Resten av filmen och allt ljud är som förut.)",
+  "file": "produktion/youtube/alfabet/abc-vaska/n/film/abc-vaska-n-rost-snabb-3.mp4",
+  "status": "granska",
   "name": "ABC väska N",
   "approved": 1798892166310
  },
