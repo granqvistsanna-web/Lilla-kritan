@@ -1,14 +1,6 @@
 {
- "at": 1798877577,
+ "at": 1798877606,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798875308,
-   "start": 1798875429,
-   "slut": 1798876586,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "satt.sh",
    "vad": "render",
    "koad": 1798876931,
-   "start": 1798877307
+   "start": 1798877307,
+   "slut": 1798877605,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
