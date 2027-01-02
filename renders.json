@@ -1,5 +1,5 @@
 {
- "at": 1798882326,
+ "at": 1798882333,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/p/film/abc-vaska-p-rost-snabb-3.mp4",
@@ -120,6 +120,11 @@
    "start": 1798882298,
    "slut": 1798882326,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1798882333
   }
  ]
 }
